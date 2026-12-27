@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlayNet SMP Store</title>
+<meta name="description" content="Beli rank, upgrade rank, kit, atau money in-game untuk mendukung perkembangan PlayNetwork SMP. Java + Bedrock.">
+<meta name="theme-color" content="#13241b">
+<link rel="icon" href="icon-pnet.png">
+<link rel="apple-touch-icon" href="icon-pnet.png">
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+// animasi aktif kecuali sistem meminta gerak minimal atau pengunjung mematikannya
+(function(){
+  var pref = null, root = document.documentElement;
+  try{ pref = localStorage.getItem("pnet-motion"); }catch(e){}
+  if(pref ? pref === "on" : !matchMedia("(prefers-reduced-motion:reduce)").matches) root.classList.add("fx");
+  addEventListener("error",function(e){ if(e.error) root.classList.remove("fx"); }); // jika skrip gagal, isi tetap terlihat
+})();
+</script>
+
+<style>
+/* Font pixel buatan sendiri, mengikuti huruf pada logo PNET */
+@font-face{font-family:"PNet Pixel";font-weight:400;font-display:block;src:url(data:font/woff;base64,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) format("woff")}
+@font-face{font-family:"PNet Pixel";font-weight:700;font-display:block;src:url(data:font/woff;base64,d09GRgABAAAAAArQAAoAAAAAGWgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADgAAABgxo7rU2NtYXAAAAHoAAAAcwAAAJRHHGxiZ2x5ZgAAAxAAAAYaAAAR8ASaXc5oZWFkAAAA9AAAADYAAAA2MOQdhmhoZWEAAAEsAAAAHwAAACQGQgN6aG10eAAAAZwAAABKAAABZOQgAABsb2NhAAACXAAAALQAAAC0xVTJy21heHAAAAFMAAAAGAAAACAAXQAebmFtZQAACSwAAABRAAAAYBQlTX9wb3N0AAAJgAAAAU4AAALkdTGfCQABAAAAAQAArG89+V8PPPUAAwMgAAAAAOdWbYsAAAAA51ZtiwAA/5wDIAK8AAAAAwACAAAAAAAAeJxjYGRgYFb4b8HAwNzCwMCQwqzAwMiACiIBQS0CxAB4nGNgZGBgiGSQYWBmAAEmBjQAAAzFAHx4nGNgZprAtIeBlYGFgQBoYGBgZmBoSIDx7e3t7RkYGBTU1ZkV/lswMDArMJxA06LAwAAAKG0Gj3icY5zAwMAIwjoMDIxfGBiY9iAwTAxZHKSWKQIiB6KR1ePDYPXEqkVzB3MLcfqIUheB5qYIqH8m4NeP7CZ0dch8ZH/CxAGz1zvKAAB4nGNgYGBiYGBgZmBgEGFgZmAE0ywMDQwMDDIMAgzMDDwMygxWDLYM9gxRDFUM2xmuK4goTlCcpCSkrv7/PwMDgwKDKljWkSERLCuMkP3/8P+D//f/3/l/5/+1/3P/Nz5wvnf43oF7zje1wPbgBACqFSQXAAAAAAAAAAASAB8APABlAIgAlQCxAM4A8gEGARYBIwEuAUUBawGCAaUByQHoAgcCKgJGAm4CkQKiAsQC2AL0AxUDMgNJA2ADdAOTA6kDvwPUA/gEBwQmBD8EWgRzBJcEuQTeBO8FBQUeBTgFWwV2BZcFtAXQBe0GCQYnBkAGXgZ2BogGowa/Bs8G6Ab+BxoHNQdQB2UHhAedB7MHzQfmCAsIJghECGYIhAiiCK4IuwjICNUI+HicjVjbjRs5ECRHMAxjZSwIYSAY/jFBLPwzfwNiE9ggFAADUCgKwAFsEAqgA1AAF8R8nsaHquZrtL7D7UDah4bsZnVVdc+aweBLhqvZmc/GvAY37+I8Cr/scn9LyVhj7MVeeI9xzjv8Zqf1hk+MGU7D1RyM8T6GOPPlx3kMeNllPaeUkr3gXfDCm8FOdeXRfDcmxrlcY8jXMfrR+ujL2pQQdb3ZKXVfyFOMGeqOo/mm+wXuhv080/H426ibYY91L/hZyu7lrBkP49zsJB9Vz0oUDsa8ctsYYnA15bJN+a5ZbtcdsAZrZ8cjYm23zi74Yb1xYYfud2NeGKMi3I5GlJOI7sFv0sOjGaThNJzMkzGHvAxb5SpfRFAW3Pf7l52MgAk+Z2enjBDzsZNd7AXY2NFHu6x7VFYzNWIEnwAN7JtPvgxX84y/bovb6IB7k3SMeDLOHI15GT3h9ePsLCt3xHGjcspegFPGDritewDOPTvkvhI5H2cXNL69yP1dyrqpVoh3f6t56umVx4EE8oouzov3+3tXtw/VikBZCzVuBDH6jHqWBOUhZSNJqePxDoyxYZw/FfCcVo7cvWWqaULcSWSrSGbhvPNIn5RD9PU8nNYz9zgTA6KA/brYUKWJJLfPAGj2r+McsUhS3qGcRLMR6ZFwxhw0dZ+3CS7osYcTVqhGBOH/xRMe0UP8HXNoCJJAqWpZxE6ycQSexulOFJ7PSfE03Ge9CQllL5KBUTlxFzFiF3VIYPozOyQz7+M4M0IZWvNWeRvnUTVKsNazFk2Ljli6hwynEgXq+jT6OJzu73iB4A+xnqCqLI+AYNYFh+1V0sAXREd519tGXc/gxssIXiiuPwNhmannRc+N7IZrojzpr1tmuVwVNUAimmML0MtGtqc0Ws6f4UAuU/F1dkGFKyLDlXfbpYuj99ZLWbveoD3NbKO6L+1uF8q9whvXW5fD80P+wKHyANCte3B6KcWRjaqQ08wr4FItD1f0pPtb64n0+6fOe/wY7JSycWXHMtt9Va1FpaIkRPE/uIuDuTQvZT/RbtS6kMpxuPa9YFPFTzyJH70ooPf37IS7H1pjq5YTHJuFC4gK3avYFKL7G46znofrJsdnzVGPwy7JvEpGwOqhKmRzLHQGaLMLSTcvwTJBulVf4O+Zxt6FA7sDtSyl8sNJ+t7yVTXaIqFALy64IyYDdYI9TpmbylldCu6QPjpK6Q8d/iWH6ofMQ39nLn/oE765XGxOKwJPVlJOf+oUttMVJgs/kpGIoup/4FchbuNXsZf0WL1XvTGUGaeYHbxAVV2USrY8GzPjtnphysqeTPu6wPArw+rp2Wl1IoobJDkfdEONbL49MK3GpCRjzlXnNrwSJ8b+hMc2j7TOVLp87U6ly9eJqtTfLuQR+5PnBnP1EBpUooek2uDThrOqjkx0y1NrhTlMUSHrjYWvOdvlf7nu1I2PDxG5NiLPAxYHtHDMvzoKy/2NqbeuWc+YY9JY4yH7JN2VvX9qk5TZTnwHnbh09M59H41ZpAwM6xnRfv9q0XzRAllKLV2ogkVHDUgaLnDZzhlfG6JKA+HYmrE8c1bMJ2vPOvRw7eQgNUpuNB+eQB2pWXKwY4iStDaLFCUM1zrjL+qbIOMjm5tu0Ss2k7mxkyqY+swxsiizwohO7pvlyh1QiAz0hVfPl6e2Aohg/kj19oZHvvfBfQ9udtV9U5k3VVBdzZTLvjxioV5hrA6cGBPVloJsW2XRFFnrI4b6MJxod8LeC9mx2B/Po3j250k6PW6UYnXipUIKp+rUu6+cSg+VuPTMJWsZrzyrqNZ0VN5mFrXoaKgRaa37hHoAsf3mXpx846xu5sRZvPVWnnK3tY+dt3oyhIq9lInoIcp3Y+wjBTuzZcRmr0WOFQx9Eiz5Er+udxC9MqBkj91vETnkKVgttRotXdVOoDY8ucd/6CaPI59SYx5rClTgZsyjB1g1iVajDNKme87l9FIXz4UC5b8Q7AfSxX9cW9ijeDEXnaOzjDep63OxEX0upqNUN7TTcGrPy9oK838Z/uOT3Y/2ye7H33/VZ2zNsP635M+tc9M5t5VN/wCwjdNXAAB4nC3GsQ2AIBBA0Q9SKIWVAxCHcAAGIDcEV5BcQkPB+AbjK34+EHhwLI74dfEEIhsuHDguzv89O7cUHUnaVMvdKkJBGSSExkQxMh2jviwACv0AAAB4nH3R2VITURhF4Sw0DoCAIuDE4Cwi2N1nIspgQoiKTIooeRDe38rKvX2xLk7V/uqv6tZE6//fsNVighvcpM0tbnOHu0wyxTT3mGGWOe7zgHkessAiSzziMU94yjOWWWGVNZ7zgpe84jVveMs71nnPBh/YZIuPVNQ0BCKJTGGbDp/4zA677LHPF7r0OKDPIQO+8o3vHPGDY0445YxzfvKLC35zyR/+csWwfV1VTWVr29hgk8222G3bsV3bswe2bw/tYNSgHJSDclAO0eoH/aAf9IN+0A9jRznqRJ2oE3WiTtSJOlEn6kSd6J3RO+NY886on7wz6Sf9pJ/0k37ST/pJP+kn/ew2u81us9vsNrvNbrPb7DaPt96WvS17W/a27G3F24p+0S/6Rb/oF/2iX/SLfum2r5sy+ndN3WmsWm/00tSjl6oOVq1f/gGiK4DhAAA=) format("woff")}
+
+/* Warna diambil dari icon-pnet.png */
+:root{
+  --cream:#f5f4d0;
+  --mist:#e9e9c3;
+  --sage:#aec47f;
+  --lime:#96cf47;
+  --leaf:#5c8f34;
+  --moss:#334931;
+  --earth:#13241b;
+  --night:#08110d;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,5vw,72px);
+  --vh:1svh;
+}
+@property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--mist);-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{
+  color:var(--fg);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;
+  overflow-x:clip;-webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,.px{font-family:"PNet Pixel","Courier New",monospace;font-weight:700;line-height:1.08;letter-spacing:0;-webkit-font-smoothing:none}
+h1,h2{text-wrap:balance}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::selection{background:var(--lime);color:var(--earth)}
+
+[data-tone=light]{
+  --fg:#1a2e22;--fg2:#385140;--slab:rgba(250,249,226,.94);--hi:#fff;--lo:#b4c188;--well:#e6e8c2;--accent:#3f6f22;
+}
+[data-tone=dark],nav,footer{
+  --fg:#f5f4d9;--fg2:#bccbb2;--slab:rgba(18,33,25,.93);--hi:rgba(255,255,255,.17);--lo:rgba(0,0,0,.55);--well:rgba(0,0,0,.38);--accent:#b7e36c;
+}
+[data-tone]{color:var(--fg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.no-gl .hint{display:none}
+.no-gl [data-tone=dark]{background:linear-gradient(#0d1d17,#08110d)}
+[tabindex="-1"]:focus{outline:0}
+
+/* --- Dunia 3D di belakang halaman --- */
+#world,#wipe{position:fixed;inset:0;width:100%;height:100%;display:block}
+#world{z-index:-1;height:100lvh;background:linear-gradient(120deg,#f5f4d0,#cbd7a6 55%,#7fa868)}
+#wipe{z-index:60;pointer-events:none;visibility:hidden}
+
+/* --- Permukaan & tombol --- */
+.slab,.btn,.slot,.shot,.field input,.field select{
+  --n:6px;
+  clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));
+}
+.slab{
+  position:relative;background:var(--slab);
+  box-shadow:inset 0 4px 0 var(--hi),inset 4px 0 0 var(--hi),inset 0 -4px 0 var(--lo),inset -4px 0 0 var(--lo);
+}
+.lit::before{ /* cahaya yang mengikuti pointer */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c,var(--lime)) 34%,transparent),transparent 70%);
+}
+@media(hover:hover){.lit:hover::before{opacity:1}}
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px 18px;
+  background:var(--b,var(--lime));color:var(--bf,#14251a);
+  font:700 20px/1.1 "PNet Pixel",monospace;text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -8px 0 rgba(10,30,10,.32);
+  transition:filter .2s,padding .08s;
+}
+.btn.quiet{--b:var(--slab);--bf:var(--fg);box-shadow:inset 0 4px 0 var(--hi),inset 0 -8px 0 var(--lo)}
+.btn:active{padding:16px 24px 14px;box-shadow:inset 0 4px 0 rgba(0,0,0,.2),inset 0 -3px 0 rgba(10,30,10,.32)}
+@media(hover:hover){.btn:hover{filter:brightness(1.09)}}
+:focus-visible{outline:3px solid var(--accent,#3f6f22);outline-offset:3px}
+.btn:focus-visible,.slot:focus-visible,.slab:focus-visible,.field :focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--earth),inset 0 0 0 6px var(--cream)}
+
+/* --- Navigasi: matahari bergerak seiring scroll --- */
+.skip{position:fixed;z-index:90;left:12px;top:-80px;padding:12px 18px;background:var(--cream);color:var(--earth)}
+.skip:focus{top:12px}
+nav{position:fixed;z-index:50;inset:12px var(--pad) auto;color:var(--fg)}
+.nav-row{display:flex;align-items:center;gap:26px;height:58px;padding:0 10px 2px 12px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 22px/1 "PNet Pixel",monospace;text-decoration:none}
+.mark{width:38px;height:38px;overflow:hidden;flex:none;background:var(--mist)}
+.mark img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(3);transform-origin:49.5% 42.5%}
+.nav-links{display:flex;gap:4px;font-weight:500;font-size:16px}
+.nav-links a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;color:var(--fg2)}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--fg)}
+.nav-links a[aria-current]{box-shadow:inset 0 -4px 0 var(--lime)}
+.day{position:absolute;inset:auto 6px 0;height:4px;pointer-events:none}
+.day i{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--lime);transform-origin:0 0;transform:scaleX(0)}
+
+/* --- Adegan --- */
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.scene{padding:clamp(120px,17vh,190px) 0;min-height:calc(100*var(--vh));display:flex;align-items:center}
+.scene>.wrap{width:100%}
+h2{font-size:clamp(38px,6.2vw,80px);margin-bottom:18px}
+.lead{max-width:46ch;color:var(--fg2);font-size:clamp(17px,1.5vw,20px)}
+[data-tone=dark] .lead{color:var(--fg);text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
+[data-tone=light] .lead{color:var(--fg);font-weight:500}
+[data-tone=dark] h1,[data-tone=dark] h2{text-shadow:.0625em .0625em 0 rgba(0,0,0,.55)}
+[data-tone=light] h1,[data-tone=light] h2{text-shadow:.0625em .0625em 0 rgba(255,255,240,.65)}
+
+/* Buka: judul */
+.fx .hero{height:calc(175*var(--vh))}
+.hero .pin{position:relative}
+.fx .hero .pin{position:sticky;top:0}
+.hero .pin{min-height:calc(100*var(--vh));display:flex;flex-direction:column;justify-content:flex-end;padding-top:100px;padding-bottom:clamp(24px,5vh,56px)}
+.hero .pin::before,.misty::before{ /* kabut pagi di belakang teks */
+  content:"";position:absolute;z-index:-1;left:50%;width:100vw;translate:-50% 0;pointer-events:none;
+}
+.hero .pin::before{bottom:0;height:62%;background:linear-gradient(to top,rgba(245,244,208,.94),rgba(245,244,208,.62) 45%,transparent)}
+.misty::before{inset-block:0;background:linear-gradient(transparent,rgba(245,244,208,.5) 22% 78%,transparent)}
+.hero h1{font-size:clamp(20px,2.4vw,34px)}
+.hero h1 b{display:block;font-size:min(9.6vw,132px);line-height:.95;margin:.06em 0 .02em;font-weight:700}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:28px 60px;align-items:end;margin-top:22px}
+.hero-sub{max-width:44ch;font-size:clamp(17px,1.5vw,20px);font-weight:500;color:var(--fg)}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.status{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:14px 18px 0}
+.live-dot{width:10px;height:10px;background:var(--leaf);animation:pulse 2s steps(2) infinite}
+@keyframes pulse{50%{opacity:.25}}
+.ip-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px}
+.ip-box:last-child{padding-bottom:14px}
+.label{display:block;color:var(--fg2);font-size:14px}
+.value{font-size:clamp(20px,2vw,24px);user-select:all}
+.copy-btn{min-height:44px;font-size:16px;padding:8px 16px 13px}
+.copy-btn:active{padding:11px 16px 10px}
+
+/* Cara masuk */
+.join{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,8vw,120px);align-items:center}
+.shots{position:relative;padding:0 14% 12% 0}
+.shot{--n:10px;position:relative;overflow:hidden;background:repeating-conic-gradient(#40604a 0 25%,#385542 0 50%) 0 0/44px 44px}
+.shot img{width:100%;height:100%;display:block;object-fit:cover}
+.shots .shot:first-child{aspect-ratio:4/5}
+.shots .shot:last-child{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1}
+.info-card{margin-top:16px;padding:22px 24px 24px;color:var(--fg2)}
+.info-card h3{font-size:26px;color:var(--fg);margin-bottom:8px}
+.info-card b{color:var(--fg)}
+
+/* Kartu judul rank: gambar melebar memenuhi layar */
+.title-card{height:230vh}
+.title-card .pin{position:sticky;top:0;height:calc(100*var(--vh));overflow:hidden;display:grid;place-items:center}
+.title-card .full{position:absolute;inset:0;clip-path:none;will-change:transform}
+.title-card .full img{filter:brightness(.62) saturate(.92)}
+.title-text{position:relative;text-align:center;padding:0 var(--pad)}
+.title-text h2{font-size:clamp(64px,14vw,208px);line-height:.95}
+.title-text p{max-width:44ch;margin:0 auto;font-size:clamp(17px,1.6vw,21px);font-weight:500;color:var(--cream)}
+
+/* Rank */
+.ranks{list-style:none}
+.rank{--c:#fff}
+.mc{display:inline-block;white-space:nowrap;font:700 1em/1.1 "PNet Pixel",monospace;-webkit-font-smoothing:none;text-shadow:.0625em .0625em 0 rgba(0,0,0,.5)}
+.mc span{display:inline-block;white-space:pre}
+.mc.rim span{-webkit-text-stroke:.055em #f5f4d9;paint-order:stroke fill}
+.rank-was{color:var(--fg2);font-weight:500;margin-bottom:6px}
+.rank-was b{color:var(--fg)}
+.rank h3{font-size:clamp(44px,8vw,118px)}
+.rank-price{font-size:clamp(28px,3vw,42px);margin:20px 0 4px}
+.rank-desc{color:var(--fg2);margin-bottom:22px}
+.fx .rank-stage{height:760vh}
+.fx .rank-stage .pin{position:sticky;top:0;height:calc(100*var(--vh));overflow:hidden;touch-action:pan-y}
+.fx .ranks{position:absolute;inset:0}
+.fx .rank{position:absolute;left:max(var(--pad),calc(50vw - 620px + var(--pad)));bottom:200px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.fx .rank.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s .08s,transform .7s .08s var(--ease),visibility 0s}
+.fx .rank.on .glitch{animation:glitch .3s steps(1) both}
+@keyframes glitch{
+  0%{clip-path:inset(12% -9% 62% -9%);transform:translateX(-5%) skewX(-16deg)}
+  25%{clip-path:inset(55% -9% 8% -9%);transform:translateX(6%)}
+  50%{clip-path:inset(30% -9% 34% -9%);transform:translateX(-3%) skewX(10deg)}
+  75%{clip-path:inset(4% -9% 48% -9%);transform:translateX(2%)}
+  100%{clip-path:none;transform:none}
+}
+.hotbar{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);translate:-50% 0;display:flex;padding:7px;width:max-content;max-width:calc(100vw - 16px)}
+.slot{--n:3px;position:relative;width:64px;height:64px;margin:0 1px;background:var(--well);box-shadow:inset 3px 3px 0 var(--lo),inset -3px -3px 0 var(--hi)}
+.slot canvas{position:absolute;inset:0;margin:auto;width:66%;height:66%;object-fit:contain;image-rendering:pixelated;transition:scale .35s var(--ease)}
+.slot[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--cream);background:color-mix(in srgb,var(--c) 40%,var(--night))}
+.slot[aria-pressed=true] canvas{scale:1.22}
+.hint{position:absolute;left:0;right:0;bottom:calc(clamp(20px,4vh,40px) + 92px);text-align:center;color:var(--fg);font-size:15px;text-shadow:0 1px 3px #000,0 0 10px #000;pointer-events:none}
+.hint .touch{display:none}
+@media(hover:none){.hint .touch{display:inline}.hint .mouse{display:none}}
+html:not(.fx) .hotbar,html:not(.fx) .hint{display:none}
+html:not(.fx) .ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+html:not(.fx) .rank{padding:26px;background:var(--slab)}
+html:not(.fx) .rank h3{font-size:40px}
+html:not(.fx) .rank-price{font-size:26px}
+html:not(.fx) .rank-stage .pin{max-width:1240px;margin:0 auto;padding:110px var(--pad) 60px}
+
+/* Staff */
+.staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin-top:40px}
+.staff li{padding:30px 24px 28px;text-align:center}
+.staff .mc{font-size:clamp(28px,3.1vw,42px)}
+.staff p{color:var(--fg2);margin-top:8px}
+
+/* Kit */
+.kit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.kit-card{display:flex;flex-direction:column;height:100%;will-change:transform}
+.kit-card .shot{--n:0px;aspect-ratio:4/5;margin:4px 4px 0}
+.kit-body{padding:18px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.kit-card h3{font-size:clamp(20px,1.9vw,25px)}
+.kit-card .mc{font-size:1em}
+.kit-price{font-size:26px;margin-top:4px}
+.kit-note{color:var(--fg2);font-size:15px;line-height:1.45;margin-bottom:14px}
+.kit-card .btn{margin-top:auto;width:100%;padding-left:10px;padding-right:10px;font-size:18px}
+
+/* Money */
+.money{min-height:120vh}
+.converter{max-width:560px;padding:30px clamp(20px,3vw,36px) 32px;margin-top:34px}
+.stepper{display:grid;grid-template-columns:60px 1fr 60px;gap:12px;align-items:center;text-align:center}
+.step-btn{width:60px;padding:6px 0 12px;font-size:28px}
+.step-btn:active{padding:10px 0 8px}
+.amt{font-size:clamp(32px,4.4vw,52px);line-height:1}
+.unit{color:var(--fg2);font-size:15px;margin-top:4px}
+.xp{ /* bar geser bergaya XP */
+  appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:18px 0 8px;background:none;cursor:grab;touch-action:pan-y;
+  --track:repeating-linear-gradient(90deg,transparent 0 calc(5% - 3px),rgba(0,0,0,.5) calc(5% - 3px) 5%),linear-gradient(90deg,var(--lime) var(--fill,0%),#0c1711 var(--fill,0%));
+}
+.xp:active{cursor:grabbing}
+.xp::-webkit-slider-runnable-track{height:16px;background:var(--track);box-shadow:inset 0 0 0 3px #050b08}
+.xp::-moz-range-track{height:16px;background:var(--track);box-shadow:inset 0 0 0 3px #050b08}
+.xp::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:36px;margin-top:-10px;background:var(--cream);box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #a8b07c}
+.xp::-moz-range-thumb{width:28px;height:36px;border:0;border-radius:0;background:var(--cream);box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #a8b07c}
+.price-out{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;box-shadow:0 -4px 0 -1px var(--lo)}
+.price-out .value{font-size:36px;color:var(--accent)}
+
+/* Refund */
+.refund-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.refund-card{padding:32px clamp(22px,3vw,38px) 36px}
+.refund-card h3{font-size:30px;margin-bottom:16px}
+.refund-card ul{list-style:none;display:grid;gap:14px;color:var(--fg2)}
+.refund-card li{position:relative;padding-left:26px}
+.refund-card li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--accent)}
+
+/* Order */
+.order-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,90px);align-items:start}
+.order-box{padding:30px clamp(20px,3vw,36px) 34px}
+.order-empty p{color:var(--fg2);margin-bottom:18px}
+.order-empty div{display:flex;flex-wrap:wrap;gap:10px}
+.order-summary{display:none;align-items:center;justify-content:space-between;gap:16px;padding:18px 18px 20px;margin-bottom:24px;background:var(--well)}
+.order-summary.active{display:flex}
+.item-name{font-size:clamp(21px,2vw,26px)}
+.item-price{color:var(--accent);font-size:22px}
+.clear-btn{min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:4px;color:var(--fg2)}
+.field{margin-bottom:18px}
+.field label{display:block;margin-bottom:6px;font-weight:700;font-size:16px}
+.field input,.field select{--n:4px;width:100%;height:54px;padding:0 16px;border:0;border-radius:0;background:var(--well);box-shadow:inset 3px 3px 0 var(--lo),inset -3px -3px 0 var(--hi);font-size:17px}
+.field ::placeholder{color:var(--fg2);opacity:1}
+.order-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.order-actions .btn{flex:1 1 200px}
+.beam::after{ /* cahaya tepi: menyala hanya saat pesanan siap dikirim */
+  content:"";position:absolute;inset:0;padding:5px;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:conic-gradient(from var(--beam),transparent 0 62%,var(--c,var(--leaf)) 82%,#fff 90%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+.beam.ready::after{opacity:1;animation:beam 3.6s linear infinite}
+@keyframes beam{to{--beam:360deg}}
+
+/* Penutup */
+.comm-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.comm-card{display:block;padding:32px clamp(22px,3vw,38px) 36px;text-decoration:none}
+.comm-card h3{font-size:clamp(26px,2.8vw,38px);margin-bottom:6px}
+.comm-card p{color:var(--fg2)}
+footer{position:relative;margin-top:60px;background:var(--dirt,#4a3c28) 0 0/64px;color:var(--fg);image-rendering:pixelated}
+footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:64px;background:var(--grass) 0 0/64px;image-rendering:pixelated}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px 36px;align-items:start;padding-top:112px;padding-bottom:64px;font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+footer .mark{width:112px;height:112px}
+footer .mark img{transform:scale(2.1)}
+footer p+p{margin-top:10px}
+footer small{font-size:14px;color:#e4dfc4}
+.motion-btn{min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;text-shadow:inherit;font-size:15px}
+.toast{position:fixed;z-index:80;left:50%;bottom:28px;translate:-50% 0;padding:16px 24px 20px;font-weight:500;width:max-content;max-width:calc(100vw - 32px);animation:toast .35s var(--ease)}
+@keyframes toast{from{opacity:0;transform:translateY(18px)}}
+
+/* --- Pembuka --- */
+#boot{position:fixed;inset:0;z-index:70;display:grid;place-items:end center;overflow:hidden;background:linear-gradient(120deg,#f5f4d0,#cbd7a6 55%,#7fa868)}
+#boot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#boot div{position:relative;width:min(300px,60vw);height:14px;margin-bottom:9vh;background:#22372b;padding:3px}
+#boot i{display:block;height:100%;background:var(--lime);transform-origin:0 0;animation:load 1s steps(12) both}
+@keyframes load{from{transform:scaleX(0)}}
+html:not(.fx) #boot{display:none}
+
+/* --- Kemunculan --- */
+.ch{display:inline-block;white-space:pre}
+.word{display:inline-block;white-space:nowrap}
+.fx [data-split] .ch{opacity:0;transform:translateY(-.55em) rotateX(70deg);filter:blur(8px)}
+.fx [data-split].in .ch{opacity:1;transform:none;filter:none;transition:opacity .3s,transform .8s cubic-bezier(.3,1.5,.5,1),filter .5s;transition-delay:calc(var(--i)*28ms + var(--d,0ms))}
+.fx [data-r=focus]{opacity:0;filter:blur(14px);transform:translateY(20px)}
+.fx [data-r=focus].in{opacity:1;filter:none;transform:none;transition:opacity .7s var(--d,0ms),filter .8s var(--d,0ms),transform 1s var(--d,0ms) var(--ease)}
+.fx [data-r=depth]{opacity:0;transform:perspective(1200px) translateY(70px) translateZ(-260px) rotateX(24deg)}
+.fx [data-r=depth].in{opacity:1;transform:perspective(1200px);transition:opacity .5s var(--d,0ms),transform 1.1s var(--d,0ms) var(--ease)}
+.fx .masked{-webkit-mask:var(--mask) 0 0/1200% 100% no-repeat;mask:var(--mask) 0 0/1200% 100% no-repeat}
+.fx .masked.in{animation:unmask 1.1s var(--d,0ms) steps(11) both}
+@keyframes unmask{to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.fx #boot.out{-webkit-mask:var(--mask) 100% 0/1200% 100% no-repeat;mask:var(--mask) 100% 0/1200% 100% no-repeat;animation:remask .75s steps(11) both;pointer-events:none}
+@keyframes remask{to{-webkit-mask-position:0 0;mask-position:0 0}}
+
+/* Kursor pembidik: menempel ke tombol seperti garis pilih blok */
+#aim{position:fixed;z-index:65;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .2s}
+#aim i{position:absolute;width:12px;height:12px;border:solid #fff;mix-blend-mode:difference}
+#aim i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px}
+#aim i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0}
+#aim i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px}
+#aim i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0}
+
+/* --- Layar kecil: disusun ulang, bukan dikecilkan --- */
+@media(max-width:1000px){
+  .kit-grid{
+    display:flex;gap:14px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 calc(50vw - 130px) 14px;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  }
+  .kit-grid::-webkit-scrollbar{display:none}
+  .kit{flex:0 0 260px;scroll-snap-align:center}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  nav{inset:8px 8px auto}
+  .nav-row{height:54px;gap:4px;padding-left:9px;padding-right:4px}
+  .brand span:last-child{display:none}
+  .nav-links{gap:0}
+  .nav-links a{padding:0 10px}
+  .nav-links .wide{display:none}
+  .hero-foot,.join,.order-layout,.refund-grid,.comm-row{grid-template-columns:minmax(0,1fr)}
+  .hero-foot{gap:22px;margin-top:14px}
+  .hero .value{font-size:min(4.6vw,22px)}
+  .hero .copy-btn{padding-left:12px;padding-right:12px}
+  .hero .pin::before{height:68%;background:linear-gradient(to top,rgba(245,244,208,.94),rgba(245,244,208,.78) 70%,transparent)}
+  .hero-buttons .btn{flex:1 1 auto;padding-left:14px;padding-right:14px;font-size:18px}
+  #refund h2{font-size:min(8.7vw,44px)}
+  .shots{max-width:420px}
+  .staff{grid-template-columns:minmax(0,1fr)}
+  .staff li{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 22px;text-align:left}
+  .staff p{margin:0}
+  .rank h3{font-size:min(12vw,58px)}
+  .fx .rank{left:var(--pad);bottom:148px}
+  .fx .rank .btn{width:calc(100vw - var(--pad)*2)}
+  .rank-desc{margin-bottom:14px}
+  .hotbar{padding:5px;bottom:14px}
+  .slot{width:calc((100vw - 36px)/10);max-width:44px;height:48px;margin:0}
+  .hint{bottom:82px;font-size:14px;padding:0 20px;line-height:1.35}
+  .money{align-items:flex-end;min-height:140vh}
+  .converter .btn[data-mag]{width:100%}
+  .item-name{font-size:18px;line-height:1.3}
+  .order-actions .btn{font-size:18px;padding-left:12px;padding-right:12px}
+  .stepper{grid-template-columns:1fr 1fr}
+  .stepper>div{grid-column:1/-1;order:-1}
+  .step-btn{width:100%}
+  .amt{font-size:min(10vw,42px)}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:620px) and (min-width:761px){.fx .rank{bottom:140px}.hint{display:none}}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#rank">Langsung ke daftar rank</a>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="wipe" aria-hidden="true"></canvas>
+
+<div id="boot" aria-hidden="true">
+  <img src="icon-pnet.png" alt="" onerror="this.remove()">
+  <div><i></i></div>
+</div>
+
+<nav aria-label="Utama">
+  <div class="nav-row slab">
+    <a class="brand" href="#top" aria-label="PlayNet, ke atas">
+      <span class="mark"><img src="icon-pnet.png" width="38" height="38" alt="" onerror="logoFallback(this)"></span>
+      <span>PlayNet</span>
+    </a>
+    <div class="nav-links">
+      <a href="#rank">Rank</a>
+      <a href="#kit">Kit</a>
+      <a href="#money">Money</a>
+      <a class="wide" href="#refund">Refund</a>
+      <a href="#order">Order</a>
+    </div>
+    <div class="day" aria-hidden="true"><i id="sunbar"></i></div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ADEGAN 1 · fajar -->
+<section class="hero" id="top" data-scene="hero" data-tone="light" tabindex="-1">
+  <div class="pin wrap" id="heroPin">
+    <h1 data-split aria-label="Support PlayNetwork SMP">Support <b>PlayNetwork</b> SMP</h1>
+
+    <div class="hero-foot">
+      <div data-r="focus" style="--d:650ms">
+        <p class="hero-sub">
+          Beli rank, upgrade rank, kit, atau money in-game
+          untuk mendukung perkembangan PlayNetwork SMP.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn" data-mag href="#rank">Lihat Store</a>
+          <a class="btn quiet" href="https://store.playnet.my.id" target="_blank" rel="noopener">store.playnet.my.id</a>
+        </div>
+      </div>
+
+      <div class="slab" data-r="focus" style="--d:850ms">
+        <div class="status"><span class="live-dot"></span> PlayNetwork SMP · Java + Bedrock</div>
+        <div class="ip-box">
+          <div>
+            <span class="label">Server Address</span>
+            <span class="value px">mc.playnet.my.id</span>
+          </div>
+          <button class="btn copy-btn" onclick="copyText('mc.playnet.my.id')" aria-label="Salin server address">Salin</button>
+        </div>
+        <div class="ip-box">
+          <div>
+            <span class="label">Port Bedrock</span>
+            <span class="value px">25523</span>
+          </div>
+          <button class="btn copy-btn" onclick="copyText('25523')" aria-label="Salin port Bedrock">Salin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADEGAN 2 · siang -->
+<section class="scene misty" id="join" data-scene="join" data-tone="light" data-cut>
+  <div class="wrap join">
+    <div class="shots">
+      <div class="shot masked" data-mask="8,10" data-depth="-.05">
+        <img src="https://images.unsplash.com/photo-1644003197803-6782a1ed1cdd?auto=format&amp;fit=crop&amp;w=480&amp;h=600&amp;q=70" srcset="https://images.unsplash.com/photo-1644003197803-6782a1ed1cdd?auto=format&amp;fit=crop&amp;w=480&amp;h=600&amp;q=70 480w, https://images.unsplash.com/photo-1644003197803-6782a1ed1cdd?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=70 900w" sizes="(max-width:760px) 80vw, 440px" width="800" height="1000" loading="lazy" alt="Pulau voxel kecil dengan satu pohon di puncaknya">
+      </div>
+      <div class="shot masked" data-mask="8,8" data-depth=".09" style="--d:380ms">
+        <img src="https://images.unsplash.com/photo-1775342989493-19b08cfae687?auto=format&amp;fit=crop&amp;w=260&amp;h=260&amp;q=70" srcset="https://images.unsplash.com/photo-1775342989493-19b08cfae687?auto=format&amp;fit=crop&amp;w=260&amp;h=260&amp;q=70 260w, https://images.unsplash.com/photo-1775342989493-19b08cfae687?auto=format&amp;fit=crop&amp;w=500&amp;h=500&amp;q=70 500w" sizes="(max-width:760px) 42vw, 230px" width="500" height="500" loading="lazy" alt="Gugusan kubus hijau membentuk bola">
+      </div>
+    </div>
+
+    <div>
+      <h2 data-split>Main di PlayNet SMP</h2>
+      <p class="lead" data-r="focus" style="--d:250ms">Java dan Bedrock bisa bermain bersama di satu server.</p>
+
+      <div data-r="depth" style="--d:350ms">
+        <div class="info-card slab lit">
+          <h3>Java Edition</h3>
+          <p>Multiplayer → Add Server → masukkan <b>mc.playnet.my.id</b>.</p>
+        </div>
+      </div>
+      <div data-r="depth" style="--d:480ms">
+        <div class="info-card slab lit">
+          <h3>Bedrock Edition</h3>
+          <p>Add Server → address <b>mc.playnet.my.id</b>, port <b>25523</b>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADEGAN 3 · senja, kartu judul -->
+<section class="title-card" id="titleCard" data-scene="title" data-tone="dark">
+  <div class="pin">
+    <div class="shot full" id="titleShot">
+      <img src="https://images.unsplash.com/photo-1786192442781-bd3c12291c6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=70" srcset="https://images.unsplash.com/photo-1786192442781-bd3c12291c6c?auto=format&amp;fit=crop&amp;w=900&amp;h=506&amp;q=70 900w, https://images.unsplash.com/photo-1786192442781-bd3c12291c6c?auto=format&amp;fit=crop&amp;w=1600&amp;h=900&amp;q=70 1600w, https://images.unsplash.com/photo-1786192442781-bd3c12291c6c?auto=format&amp;fit=crop&amp;w=2200&amp;h=1238&amp;q=70 2200w" sizes="100vw" width="1600" height="900" loading="lazy" alt="Pegunungan voxel berwarna merah, ungu, dan biru">
+    </div>
+    <div class="title-text">
+      <h2 data-split>Buy Rank</h2>
+      <p data-r="focus" style="--d:300ms">
+        Mau beli, upgrade, atau cuma lihat-lihat?
+        Kamu juga bisa langsung buka <b>store.playnet.my.id</b>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ADEGAN 4 · malam, galeri rank -->
+<section class="rank-stage" id="rank" data-scene="rank" data-tone="dark" data-cut data-glitch tabindex="-1" aria-label="Daftar rank">
+  <div class="pin">
+    <ol class="ranks" id="rankLadder"></ol>
+    <p class="hint">
+      <span class="mouse">Seret emblem untuk memutar, klik untuk memecah. Tombol 1 sampai 0 memilih rank.</span>
+      <span class="touch">Geser emblem untuk memutar, ketuk untuk pecah.</span>
+    </p>
+    <div class="hotbar slab" id="hotbar" role="group" aria-label="Pilih rank"></div>
+  </div>
+</section>
+
+<section class="scene" id="staff" data-scene="staff" data-tone="dark">
+  <div class="wrap">
+    <h2 data-split>Rank Staff</h2>
+    <p class="lead" data-r="focus">Khusus tim PlayNet, tidak dijual.</p>
+    <ul class="staff" id="staffList"></ul>
+  </div>
+</section>
+
+<!-- ADEGAN 5 · desa di malam hari -->
+<section class="scene" id="kit" data-scene="kit" data-tone="dark" data-cut tabindex="-1">
+  <div class="wrap">
+    <h2 data-split>Kit Only?</h2>
+    <p class="lead" data-r="focus" style="--d:200ms">Butuh kit tanpa membeli rank? Pilih kit yang kamu inginkan.</p>
+    <div class="kit-grid" id="kitGrid"></div>
+  </div>
+</section>
+
+<!-- ADEGAN 6 · tumpukan money -->
+<section class="scene money" id="money" data-scene="money" data-tone="dark" data-cut tabindex="-1">
+  <div class="wrap">
+    <h2 data-split>Money In Game</h2>
+    <p class="lead" data-r="focus" style="--d:200ms">Rp1.000 mendapatkan <b>50.000 money in-game</b>.</p>
+
+    <div class="converter slab lit" data-r="focus" style="--d:320ms">
+      <div class="stepper">
+        <button class="btn step-btn" onclick="changeMoney(-1)" aria-label="Kurangi 50.000 money">−</button>
+        <div aria-live="polite">
+          <div class="amt px" id="moneyAmount">50.000</div>
+          <div class="unit">Money In Game</div>
+        </div>
+        <button class="btn step-btn" onclick="changeMoney(1)" aria-label="Tambah 50.000 money">+</button>
+      </div>
+      <input class="xp" id="moneyRange" type="range" min="1" max="100" value="1" aria-label="Jumlah money">
+      <div class="price-out">
+        <div>
+          <span class="label">Harga</span>
+          <span class="value px" id="moneyPrice">Rp1.000</span>
+        </div>
+        <button class="btn" data-mag onclick="selectMoneyOrder()">Pilih Money</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="refund" data-scene="refund" data-tone="dark" tabindex="-1">
+  <div class="wrap">
+    <h2 data-split>Refund / Pengembalian Dana</h2>
+    <p class="lead" data-r="focus" style="--d:300ms">Persyaratan refund pembelian PlayNetwork SMP.</p>
+
+    <div class="refund-grid">
+      <div data-r="depth">
+        <div class="refund-card slab">
+          <h3>Money In Game</h3>
+          <ul>
+            <li>Refund dilakukan sebelum 1 hari sejak pembelian.</li>
+            <li>Harus melakukan refund seluruh money yang dibeli.</li>
+            <li>Money di akun harus masih cukup untuk melakukan refund.</li>
+          </ul>
+        </div>
+      </div>
+      <div data-r="depth" style="--d:130ms">
+        <div class="refund-card slab">
+          <h3>Rank</h3>
+          <ul>
+            <li>Rank yang sudah diproses tidak dapat direfund.</li>
+            <li>Refund dapat dilakukan jika order masih sementara atau belum diproses.</li>
+            <li>Player dapat membatalkan order sebelum rank diberikan apabila berubah pikiran.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADEGAN 7 · fajar lagi, penutup -->
+<section class="scene misty" id="order" data-scene="order" data-tone="light" data-cut tabindex="-1">
+  <div class="wrap order-layout">
+    <div>
+      <h2 data-split>Order Kamu</h2>
+      <p class="lead" data-r="focus" style="--d:200ms">Pilih rank, kit, atau money terlebih dahulu lalu kirim pesanan ke admin.</p>
+    </div>
+
+    <div class="order-box slab beam" id="orderBox" data-r="focus" style="--d:300ms">
+      <div class="order-empty" id="orderEmpty">
+        <p>Belum ada item dipilih.</p>
+        <div>
+          <a class="btn quiet" href="#rank">Rank</a>
+          <a class="btn quiet" href="#kit">Kit</a>
+          <a class="btn quiet" href="#money">Money</a>
+        </div>
+      </div>
+
+      <div class="order-summary" id="orderSummary" role="status">
+        <div>
+          <div class="item-name px" id="sumName">—</div>
+          <div class="item-price px" id="sumPrice">—</div>
+        </div>
+        <button class="clear-btn" onclick="clearOrder()">Ganti</button>
+      </div>
+
+      <div id="orderForm" style="display:none">
+        <div class="field">
+          <label for="gamertag">Gamertag</label>
+          <input type="text" id="gamertag" placeholder="Contoh: Steve_Builder" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="platform">Platform</label>
+          <select id="platform">
+            <option value="Java">Java</option>
+            <option value="Bedrock">Bedrock</option>
+          </select>
+        </div>
+
+        <div class="order-actions">
+          <button class="btn" data-mag onclick="sendOrder()">Kirim via WhatsApp</button>
+          <button class="btn quiet" onclick="copyOrder()">Salin Pesan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene misty" id="community" data-scene="community" data-tone="light" style="padding-top:40px">
+  <div class="wrap">
+    <h2 data-split>Community</h2>
+    <p class="lead" data-r="focus" style="--d:200ms">
+      Gabung untuk update event, giveaway, maintenance,
+      dan informasi terbaru PlayNetwork SMP.
+    </p>
+
+    <div class="comm-row">
+      <div data-r="depth">
+        <a class="comm-card slab lit" href="https://chat.whatsapp.com/LTjuB0G0I7B9AnI6IT2tVq?s=cl&amp;p=a&amp;mlu=4&amp;ilr=4" target="_blank" rel="noopener">
+          <h3>WhatsApp Community</h3>
+          <p>Join komunitas PlayNetwork.</p>
+        </a>
+      </div>
+      <div data-r="depth" style="--d:130ms">
+        <a class="comm-card slab lit" href="https://store.playnet.my.id" target="_blank" rel="noopener">
+          <h3>PlayNet Store</h3>
+          <p>store.playnet.my.id</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark"><img src="icon-pnet.png" width="112" height="112" loading="lazy" alt="Logo PNET" onerror="logoFallback(this)"></span>
+    <div>
+      <p><b>© 2026 PlayNetwork SMP</b><br>Java + Bedrock Survival Economy</p>
+      <p>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p><small>Foto dari Unsplash:
+        <a href="https://unsplash.com/photos/a-low-polygonal-image-of-an-island-with-a-tree-on-top-o38CEDlUVeM" target="_blank" rel="noopener">Gabriele Domicolo</a>,
+        <a href="https://unsplash.com/photos/a-sphere-composed-of-many-small-green-cubes-6LFVbo64lcs" target="_blank" rel="noopener">Pivoslav Chipsov</a>,
+        <a href="https://unsplash.com/photos/abstract-landscape-of-colorful-blocks-1u33eF9c2LE" target="_blank" rel="noopener">Mohamed Taher Sebri</a>,
+        <a href="https://unsplash.com/photos/a-3d-image-of-a-cube-made-of-cubes-UxDU0Gg5pqQ" target="_blank" rel="noopener">Shubham Dhage</a>.</small></p>
+      <button class="motion-btn" id="motionBtn"></button>
+    </div>
+  </div>
+</footer>
+
+<div class="sr" id="say" role="status"></div>
+<div id="aim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<script>
+/* ============================================================
+   DUNIA VOXEL (WebGL2 murni, tanpa library)
+   Satu kanvas tetap di belakang halaman. Kamera pindah per adegan.
+   ============================================================ */
+
+// --- Bentuk emblem: daftar [x, y, z, jenis]. jenis 2 = menyala. ---
+const LOGO = [
+  "....TTTTTTT..","..TTTTTTTTTTT","..BBBBBBBBBBB","..BBBBBBBBBBB","DDBBBB....BBB",
+  "DDBBBB....BBB","..BBBB....BBB","..BBBB....BBB","DDLLBBBBBBBBB","DDLLBBBBBBBBB",
+  "..DDBBBBBBBBB","..DDBBB......","..BBBBB......","..BBBBB......","..BBBBB......"
+];
+const LOGO_COLOR = {T:"#8ac63f",B:"#33503a",L:"#74ab3e",D:"#4f7f35"};
+
+function voxels(x0,x1,y0,y1,z0,z1,test){
+  const out = [];
+  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) for(let z=z0;z<=z1;z++){
+    const v = test(x,y,z);
+    if(v) out.push([x,y,z,v === true ? 1 : v]);
+  }
+  return out;
+}
+
+const SHAPES = {
+  pnet(){
+    const out = [];
+    LOGO.forEach((row,r)=>[...row].forEach((c,x)=>{
+      if(c !== ".") for(let z=-1;z<=1;z++) out.push([x-6.5,7-r,z,1,LOGO_COLOR[c]]);
+    }));
+    return out;
+  },
+  trace(){ // jejak langkah yang memutar naik
+    const out = [];
+    for(let i=0;i<19;i++){
+      const a = i*.62, cx = Math.cos(a)*5, cz = Math.sin(a)*5;
+      for(let x=-1;x<=1;x++) for(let z=-1;z<=1;z++) out.push([cx+x,i*.75-6.5,cz+z,i > 16 ? 2 : 1]);
+    }
+    return out;
+  },
+  plinth(){ // alas bertingkat
+    return voxels(-5,5,-5,5,-5,5,(x,y,z)=>{
+      const m = Math.max(Math.abs(x),Math.abs(z));
+      if(y === -5) return m >= 3;
+      if(y === -4) return m <= 4 && m >= 2;
+      if(y < 3) return m === 2 && (y === -1 ? 2 : 1);
+      if(y === 3) return m <= 3 && m >= 1;
+      return y === 4 && m <= 4 && m >= 1;
+    });
+  },
+  vault(){ // brankas
+    return voxels(-4,4,-4,4,-3,4,(x,y,z)=>{
+      const r = Math.hypot(x,y);
+      if(z === 4) return (r > 2.2 && r < 3.3 && 2) || ((x === 0 || y === 0) && r < 2.3);
+      return Math.abs(x) === 4 || Math.abs(y) === 4 || Math.abs(z) === 3;
+    });
+  },
+  crest(){ // tiga puncak
+    const top = x=>Math.max(9-Math.abs(x)*1.7, 5-Math.abs(x+5)*1.6, 6-Math.abs(x-5)*1.6);
+    return voxels(-7,7,-4,5,-2,2,(x,y,z)=>{
+      const h = top(x)-Math.abs(z)*1.6-4;
+      return y <= h && (Math.abs(z) > 0 || y > h-3) && (y > h-1.7 && y > 0 ? 2 : 1);
+    });
+  },
+  spire(){ // menara
+    return voxels(-4,4,-9,9,-4,4,(x,y,z)=>{
+      const m = Math.max(Math.abs(x),Math.abs(z)), c = Math.min(Math.abs(x),Math.abs(z));
+      if(y < -7) return m === 3 || (m === 4 && c === 0);
+      if(y < -1) return m === 2 && ((y === -4 && c === 0) ? 2 : 1);
+      if(y === -1) return m === 3 && c !== 1;
+      if(y < 5) return m === 1 && ((y === 2 && c === 0) ? 2 : 1);
+      return m === 0 && (y > 7 ? 2 : 1);
+    });
+  },
+  prism(){ // kristal
+    return voxels(-5,5,-8,8,-5,5,(x,y,z)=>{
+      const d = Math.abs(x)+Math.abs(z)+Math.abs(y)*.68;
+      return d <= 5.6 && d > 4.4 && ((x+y+z)%5 === 0 ? 2 : 1);
+    });
+  },
+  monolith(){ // pilar tunggal dan pecahan yang mengitarinya
+    const out = voxels(-2,2,-7,7,-1,1,(x,y,z)=>(Math.abs(x) === 2 || Math.abs(y) === 7 || Math.abs(z) === 1) && (x === 0 && y%3 === 0 && Math.abs(y) < 6 ? 2 : 1));
+    for(let i=0;i<26;i++){
+      const a = i/26*6.283;
+      out.push([Math.cos(a)*6.2,Math.sin(a*2)*1.6,Math.sin(a)*6.2,i%4 ? 1 : 2]);
+    }
+    return out;
+  },
+  aegis(){ // perisai
+    return voxels(-5,5,-7,5,-2,2,(x,y,z)=>{
+      const w = y > -1 ? 5 : 5+(y+1)*.8, a = Math.abs(x);
+      if(a > w || (y === 5 && a > 3 && a < 5)) return false;
+      const front = Math.round(1-a*.45);
+      if(z !== front && z !== front-1) return false;
+      return z === front && (Math.hypot(x,y-.5) < 1.8 || a > w-1) ? 2 : 1;
+    });
+  },
+  sovereign(){ // mahkota
+    return voxels(-6,6,-4,5,-6,6,(x,y,z)=>{
+      const r = Math.hypot(x,z);
+      if(r < 4.6 || r >= 5.9) return false;
+      if(y <= -1) return y === -3 && (x*z === 0 || Math.abs(x) === Math.abs(z)) ? 2 : 1;
+      const k = (Math.atan2(z,x)/6.283*8+8.5)%1-.5, w = .42-(y+1)*.075;
+      return Math.abs(k) < w && (y > 3 ? 2 : 1);
+    });
+  },
+  titan(){ // helm bertanduk
+    const out = voxels(-4,4,-5,4,-3,3,(x,y,z)=>{
+      const a = Math.abs(x);
+      if(!(a === 4 || Math.abs(z) === 3 || y === 4)) return false;
+      if(a === 4 && y === 4) return false;
+      if(z === 3 && ((y === 0 && a > 0 && a < 4) || (a === 0 && y < 1))) return false;
+      return true;
+    });
+    [-1,1].forEach(s=>{
+      out.push([s*2,0,2,2],[s*3,0,2,2],[s*1,0,2,2]);
+      [[5,2],[6,2],[6,3],[7,3],[7,4],[7,5],[8,5],[8,6],[8,7]].forEach(([x,y])=>out.push([s*x,y,0,y > 5 ? 2 : 1],[s*x,y,1,1]));
+    });
+    return out;
+  },
+  pile(){ // tumpukan money, diurutkan dari tengah agar tumbuh seperti gundukan
+    return voxels(-6,6,0,6,-6,6,(x,y,z)=>Math.max(Math.abs(x),Math.abs(z)) <= 6-y && ((x*3+y*5+z*7)%6 === 0 ? 2 : 1))
+      .sort((a,b)=>Math.hypot(a[0],a[2])+a[1]*1.7-Math.hypot(b[0],b[2])-b[1]*1.7);
+  },
+  scatter(){
+    return Array.from({length:400},(_,i)=>{
+      const a = i*2.399, y = 1-(i+.5)/200, r = Math.sqrt(1-y*y), d = 13+(i%7)*4;
+      return [Math.cos(a)*r*d,y*d*.8,Math.sin(a)*r*d,1];
+    });
+  }
+};
+
+const hex3 = h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const mix = (a,b,t)=>a+(b-a)*t;
+const mix3 = (a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const smooth = (a,b,v)=>{ v = clamp((v-a)/(b-a)); return v*v*(3-2*v); };
+
+const VERT = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
+layout(location=2) in vec3 iPos; layout(location=3) in vec3 iSize; layout(location=4) in vec4 iCol;
+layout(location=5) in vec4 iAO; layout(location=6) in float iSh;
+uniform mat4 uVP; uniform mat3 uRot; uniform vec3 uOff; uniform float uScl,uT,uGlitch;
+out vec3 vW,vN,vL,vLN; flat out vec3 vC,vS; flat out vec4 vCol,vAO; flat out float vSh;
+void main(){
+  vec3 l=aP*iSize, p=iPos;
+  if(iCol.a==8.) p.x=mod(p.x+uT*.5+70.,140.)-70.;
+  vec3 w=uOff+uRot*((p+l)*uScl);
+  if(iCol.a==3.&&aP.y>0.) w.y+=sin(p.x*.5+uT*1.3)*.05+cos(p.z*.6+uT)*.05;
+  w.x+=uGlitch*(fract(sin(floor(w.y*1.6)*91.7+floor(uT*24.)*7.3)*437.5)-.5)*3.;
+  vW=w; vN=uRot*aN; vL=l+.5*iSize; vLN=aN; vC=iPos; vS=iSize; vCol=iCol; vAO=iAO; vSh=iSh;
+  gl_Position=uVP*vec4(w,1.);
+}`;
+
+const SKY_FN = `
+uniform vec3 uHA,uHB,uTop,uSunC,uSun,uLampC,uEye; uniform vec4 uGl; uniform vec2 uRes; uniform float uT,uNight,uDawn;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec3 sky(vec3 d){
+  float a=dot(normalize(d.xz+1e-4),normalize(uSun.xz))*.5+.5;
+  vec3 c=mix(mix(uHB,uHA,smoothstep(.1,1.,a)),uTop,smoothstep(-.02,.62,d.y));
+  c+=uSunC*(.10+.22*(1.-uNight))*pow(max(dot(d,uSun),0.),18.);
+  vec2 q=(gl_FragCoord.xy/uRes*2.-1.-uGl.xy)*vec2(uRes.x/uRes.y,1.);
+  return c+uLampC*uGl.z*.42*exp(-dot(q,q)*1.7);
+}`;
+
+const FRAG = `#version 300 es
+precision highp float;
+in vec3 vW,vN,vL,vLN; flat in vec3 vC,vS; flat in vec4 vCol,vAO; flat in float vSh;
+out vec4 o;
+uniform vec3 uAmb,uTorch,uLamp,uKey,uPick; uniform float uFog,uTorchK,uGrid,uHolo;
+${SKY_FN}
+void main(){
+  vec3 an=abs(vLN), N=normalize(vN); int m=int(vCol.a+.5);
+  float dep=vS.y-vL.y;
+  vec2 uv=an.y>.5?vL.xz:(an.x>.5?vec2(vL.z,dep):vec2(vL.x,dep));
+  vec3 V=uEye-vW; float dist=length(V); V/=dist;
+  float seed=hs(vC.xz*.37+3.1), far=1.-smoothstep(26.,60.,dist);
+  vec2 tx=floor(uv*8.+.001);
+  float n=hs(tx*.713+seed*31.), n2=hs(tx*1.37+seed*11.);
+  vec3 c=vCol.rgb; float em=0., amp=.17;
+  if(m==0||m==2){
+    vec3 dirt=mix(vec3(.36,.29,.20),vec3(.44,.36,.24),n), stone=mix(vec3(.38,.41,.37),vec3(.49,.52,.46),n);
+    if(an.y<.5){
+      float fringe=(2.+floor(n2*0.+hs(vec2(tx.x*.713+seed*9.,2.))*3.))/8.;
+      if(m==2||dep>3.) c=stone; else if(dep>fringe) c=dirt; else c*=.9;
+    }
+  } else if(m==3){
+    float r=hs(tx*.31+floor(uT*1.5+seed*6.)*.17+vC.xz);
+    float fr=pow(1.-max(V.y,0.),2.);
+    c=mix(c,mix(uHA,uTop,.35),.18+.5*fr); c+=step(.965,r)*.22*(uSunC+.1); amp=.04;
+  } else if(m==4){ c*=mix(.82,1.1,hs(vec2(tx.x*.71,seed))); }
+  else if(m==5){ c*=n2<.2?.66:1.; amp=.3; }
+  else if(m==6){ c*=(fract(uv.y*2.)<.13?.7:1.)*mix(.92,1.06,hs(vec2(floor(uv.y*2.),seed))); }
+  else if(m==7){ em=mix(.25,1.,uNight); amp=.1; }
+  else if(m==8){ em=.55; amp=0.; c=mix(uHA,vec3(1.),.55*(1.-uNight)); }
+  c*=1.+(n-.5)*amp*2.*far;
+
+  float dif=max(dot(N,uSun),0.)*vSh;
+  float face=an.y>.5?1.:(an.x>.5?.80:.90);
+  vec3 L;
+  if(m>=9){
+    vec2 q=fract(uv); float e=min(min(q.x,1.-q.x),min(q.y,1.-q.y));
+    float k=max(dot(N,uKey),0.);
+    L=uAmb*.75+vec3(.30)+uSunC*dif*.6+vec3(.62)*k;
+    c*=1.+.22*(1.-smoothstep(.05,.11,e));
+    c+=.16*pow(max(dot(reflect(-uKey,N),V),0.),14.);
+    if(m==10){ em=1.; }
+    else if(m==11){ L=vec3(1.); em=mix(.25,.95,uNight); }
+    float f=1.-abs(dot(N,V)), hue=dot(vW,vec3(.10,.16,.07))+f*1.3+uT*.09;
+    vec3 rain=.5+.5*cos(6.2832*(hue+vec3(0.,.33,.67)));
+    c=mix(c,c*.72+rain*.62*(.35+f),uHolo*.62);
+  } else {
+    vec2 q=fract(uv+.0001);
+    float ao=1.;
+    if(an.y>.5&&m<4) ao=(1.-vAO.x*pow(q.x,3.)*.5)*(1.-vAO.y*pow(1.-q.x,3.)*.5)*(1.-vAO.z*pow(q.y,3.)*.5)*(1.-vAO.w*pow(1.-q.y,3.)*.5);
+    L=uAmb*(.72+.28*N.y)*face*ao+uSunC*dif;
+    vec3 tv=uTorch-vW; float td=dot(tv,tv);
+    L+=vec3(1.,.72,.38)*uTorchK*(.35+.65*max(dot(N,normalize(tv)),0.))/(1.+td*.055);
+    vec3 lv=uLamp-vW; float ld=dot(lv,lv);
+    L+=uLampC*uGl.w*(.3+.7*max(dot(N,normalize(lv)),0.))*22./(22.+ld);
+  }
+  c=mix(c*L,c,em);
+
+  if(m<4&&an.y>.5&&uGrid>0.){
+    vec2 q=fract(uv+.0001); float e=min(min(q.x,1.-q.x),min(q.y,1.-q.y));
+    float line=1.-smoothstep(.03,.05+dist*.0022,e), r=length(vW.xz);
+    float wave=exp(-pow((r-mod(uT*9.,64.))*.32,2.));
+    c+=uLampC*line*(.10+.85*wave)*uGrid*(1.-smoothstep(20.,46.,r));
+  }
+  if(uPick.y>.5&&m<4&&vC.x==uPick.x&&vC.z==uPick.z&&dep<1.02){
+    vec2 q=an.y>.5?uv:vec2(uv.x,dep); float e=min(min(q.x,1.-q.x),min(q.y,1.-q.y));
+    if(e<.055) c=mix(c,uNight>.5?vec3(.95,1.,.8):vec3(.04,.09,.06),.85);
+  }
+  if(m!=10){ float f=1.-exp(-pow(dist*uFog,2.4)); vec3 d=-V; d.y=max(d.y*.35,.0); c=mix(c,sky(normalize(d)),m==9||m==11?f*.25:f); }
+  o=vec4(c+(hs(gl_FragCoord.xy*.017)-.5)*.012,1.);
+}`;
+
+const SKY_VERT = `#version 300 es
+void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,.99999,1.);}`;
+
+const SKY_FRAG = `#version 300 es
+precision highp float; out vec4 o; uniform vec3 uF,uR,uU; uniform vec4 uProj;
+${SKY_FN}
+void main(){
+  vec2 s=gl_FragCoord.xy/uRes*2.-1.;
+  vec3 d=normalize(uF+uR*(s.x-uProj.z)*uProj.x+uU*(s.y-uProj.w)*uProj.y);
+  vec3 c=sky(d);
+  // petak piksel samar di pojok, mengikuti latar logo PNET
+  vec2 g=floor(gl_FragCoord.xy/(uRes.y/13.)); float k=hs(g*.37+2.);
+  float corner=smoothstep(.75,1.5,length(s-vec2(-1.,1.)*.9)>length(s-vec2(1.,-.2))?1.6-length(s-vec2(1.,.6)):1.6-length(s-vec2(-1.,1.)));
+  c+=(k-.5)*step(.45,k)*.10*corner*uDawn;
+  vec3 r=normalize(cross(vec3(0,1,0),uSun)), u=cross(uSun,r); float z=dot(d,uSun);
+  if(z>0.){
+    vec2 q=vec2(dot(d,r),dot(d,u))/z; float b=max(abs(q.x),abs(q.y));
+    vec3 body=mix(vec3(1.,.985,.88),vec3(.86,.93,.88)*(.86+.14*step(.5,hs(floor(q*52.)+9.))),uNight);
+    c=mix(c,body,step(b,.075)*(uNight>.5?1.:.9)); c+=uSunC*.18*exp(-b*b*40.)*(1.-step(b,.075));
+  }
+  if(uNight>.01&&d.y>.02){
+    vec2 q=vec2(atan(d.x,d.z)*46.,d.y*58.), f=fract(q); float h=hs(floor(q)*.713);
+    if(h>.965&&max(abs(f.x-.5),abs(f.y-.5))<.10+.1*fract(h*91.)) c+=uNight*(.35+.45*sin(uT*1.4+h*400.)*.5+.2)*smoothstep(.02,.3,d.y);
+  }
+  o=vec4(c+(hs(gl_FragCoord.xy*.013)-.5)*.014,1.);
+}`;
+
+const SEA = 5;
+
+function createWorld(canvas,small){
+  const gl = canvas.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});
+  if(!gl) return null;
+
+  const program = (v,f)=>{
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,src])=>{
+      const s = gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p,s);
+    });
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+      const n = gl.getActiveUniform(p,i).name; u[n] = gl.getUniformLocation(p,n);
+    }
+    return {p,u};
+  };
+  const cube = program(VERT,FRAG), skyP = program(SKY_VERT,SKY_FRAG);
+
+  // kubus satuan; sisi bawah terakhir supaya medan bisa melewatinya
+  const verts = [], X=[1,0,0], Y=[0,1,0], Z=[0,0,1], neg = a=>a.map(v=>-v);
+  [[Y,Z,X],[X,Y,Z],[neg(X),Z,Y],[Z,X,Y],[neg(Z),Y,X],[neg(Y),X,Z]].forEach(([n,u,v])=>{
+    [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]].forEach(([a,b])=>{
+      verts.push(...n.map((c,i)=>(c+u[i]*a+v[i]*b)/2),...n);
+    });
+  });
+  const vb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+
+  const F = 16; // float per instance: pos3 size3 warna3 jenis1 ao4 bayangan1 kosong1
+  const mesh = data=>{
+    const vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER,vb);
+    [0,1].forEach(i=>{ gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12); });
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+    [[2,3,0],[3,3,3],[4,4,6],[5,4,10],[6,1,14]].forEach(([l,n,o])=>{
+      gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,n,gl.FLOAT,false,F*4,o*4); gl.vertexAttribDivisor(l,1);
+    });
+    return {vao,buf,data,n:data.length/F};
+  };
+  const put = (a,i,x,y,z,sx,sy,sz,c,m,sh=1)=>{
+    const o = i*F;
+    a[o]=x;a[o+1]=y;a[o+2]=z;a[o+3]=sx;a[o+4]=sy;a[o+5]=sz;a[o+6]=c[0];a[o+7]=c[1];a[o+8]=c[2];a[o+9]=m;a[o+14]=sh;
+  };
+
+  // --- medan ---
+  const R = small ? 34 : 46, W = R*2+1;
+  const rnd = (x,z)=>{ const s = Math.sin(x*127.1+z*311.7)*43758.5453; return s-Math.floor(s); };
+  const noise = (x,z)=>{
+    const ix=Math.floor(x), iz=Math.floor(z), fx=smooth(0,1,x-ix), fz=smooth(0,1,z-iz);
+    return mix(mix(rnd(ix,iz),rnd(ix+1,iz),fx),mix(rnd(ix,iz+1),rnd(ix+1,iz+1),fx),fz);
+  };
+  const VILLAGE = [22,8];
+  const H = new Int16Array(W*W), TOP = new Int16Array(W*W);
+  const at = (x,z)=>(z+R)*W+x+R, inside = (x,z)=>Math.abs(x) <= R && Math.abs(z) <= R;
+  const ground = (x,z)=>inside(x,z) ? H[at(x,z)] : 0;
+  for(let z=-R;z<=R;z++) for(let x=-R;x<=R;x++){
+    const r = Math.hypot(x,z)+(noise(x*.2,z*.2)-.5)*5;
+    let h = 2.5+noise(x*.07+9,z*.07+4)*8+noise(x*.17,z*.17+7)*3.2;
+    h -= 6*Math.exp(-Math.pow((r-13)/5.5,2));
+    h = mix(7,h,smooth(4,8,r));
+    h += smooth(24,44,r)*9*noise(x*.05+20,z*.05)*smooth(16,-6,z); // sisi depan rendah: tempat kamera
+    h = mix(7,h,smooth(6,11,Math.hypot(x-VILLAGE[0],z-VILLAGE[1])));
+    H[at(x,z)] = Math.max(1,Math.round(h));
+  }
+  TOP.set(H);
+
+  // --- pohon, rumah, lampu, awan ---
+  const props = [];
+  const add = (x,y,z,sx,sy,sz,c,m)=>{ // y = dasar
+    props.push([x,y+sy/2,z,sx,sy,sz,hex3(c),m]);
+    if(m !== 8) for(let i=Math.ceil(x-sx/2);i<=x+sx/2;i++) for(let j=Math.ceil(z-sz/2);j<=z+sz/2;j++)
+      if(inside(i,j)) TOP[at(i,j)] = Math.max(TOP[at(i,j)],y+sy);
+  };
+  for(let z=-R+3;z<R-3;z+=4) for(let x=-R+3;x<R-3;x+=4){
+    const px = x+Math.floor(rnd(x,z)*4), pz = z+Math.floor(rnd(z,x)*4), h = ground(px,pz), r = Math.hypot(px,pz);
+    if(h <= SEA+1 || r < 9 || (pz > 2 && px < 12 && px > -40) || (pz > 20 && Math.abs(px) < 38) || rnd(px+5,pz) > .42 || Math.hypot(px-VILLAGE[0],pz-VILLAGE[1]) < 10) continue;
+    const t = 2+Math.floor(rnd(px,pz+9)*3), leaf = ["#6da33a","#5a9136","#86b84a","#4b7f38"][Math.floor(rnd(px+2,pz+2)*4)];
+    add(px,h,pz,1,t+1,1,"#5a4630",4);
+    add(px,h+t,pz,5,2,5,leaf,5); add(px,h+t+2,pz,3,1,3,leaf,5); add(px,h+t+3,pz,1,1,1,leaf,5);
+  }
+  const hut = (dx,dz,w,d)=>{
+    const x = VILLAGE[0]+dx, z = VILLAGE[1]+dz, y = 7;
+    add(x,y,z,w,1,d,"#8b8f80",2); add(x,y+1,z,w-.02,3,d-.02,"#c2a873",6);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>add(x+a*(w-1)/2,y+1,z+b*(d-1)/2,1.06,3,1.06,"#4d3b28",4));
+    for(let i=0;i<=(d+1)/2;i++) add(x,y+4+i*.75,z,w+2,.76,d+2-i*2,"#5b4631",6);
+    add(x,y+2,z,1.2,1.2,d+.12,"#ffd27a",7); add(x,y+2,z,w+.12,1.2,1.2,"#ffd27a",7);
+  };
+  hut(-5,-3,5,5); hut(4,-4,7,5); hut(1,5,5,5);
+  [[-1,0],[-7,3],[6,2],[-2,-7],[7,8],[-5,9]].forEach(([a,b])=>{
+    const x = VILLAGE[0]+a, z = VILLAGE[1]+b, h = ground(x,z);
+    add(x,h,z,.3,2.2,.3,"#4d3b28",4); add(x,h+2.2,z,.7,.7,.7,"#ffc765",7);
+  });
+  for(let i=0;i<(small ? 10 : 18);i++) add(rnd(i,1)*140-70,30+rnd(i,2)*5,rnd(i,3)*110-70,8+Math.floor(rnd(i,4)*10),1.4,5+Math.floor(rnd(i,5)*6),"#ffffff",8);
+
+  const world = new Float32Array((W*W+props.length)*F);
+  const GRASS = ["#93bf52","#84b347","#a3c962","#76a640"].map(hex3), SAND = hex3("#ddd19c"), ROCK = hex3("#8f9684"), WATER = hex3("#3f8f86");
+  let sunNow = [0,1,0];
+  const lit = (x,h,z)=>{
+    const l = Math.hypot(sunNow[0],sunNow[2])||1e-3, sx = sunNow[0]/l, sz = sunNow[2]/l, sl = sunNow[1]/l;
+    for(let i=1;i<26;i++){
+      const a = Math.round(x+sx*i), b = Math.round(z+sz*i), y = h+.4+sl*i;
+      if(y > 30 || !inside(a,b)) break;
+      if(TOP[at(a,b)] > y) return .12;
+    }
+    return 1;
+  };
+  const column = (x,z)=>{
+    const i = at(x,z), h = H[i], o = i*F, wet = h < SEA, top = wet ? SEA-.25 : h;
+    const c = wet ? WATER : h <= SEA ? SAND : h > 14 ? ROCK : GRASS[Math.floor(noise(x*.18,z*.18)*2+rnd(x,z)*2)];
+    put(world,i,x,top/2,z,1,top,1,c,wet ? 3 : h <= SEA ? 1 : h > 14 ? 2 : 0,lit(x,top,z));
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b],k)=>world[o+10+k] = ground(x+a,z+b) > h ? 1 : 0);
+  };
+  props.forEach((p,i)=>put(world,W*W+i,...p));
+  const relight = ()=>{ for(let z=-R;z<=R;z++) for(let x=-R;x<=R;x++) column(x,z); };
+  relight();
+  const land = mesh(world);
+  const flush = (i,n=1)=>{ gl.bindBuffer(gl.ARRAY_BUFFER,land.buf); gl.bufferSubData(gl.ARRAY_BUFFER,i*F*4,world,i*F,n*F); };
+
+  // --- emblem: 400 kubus, masing-masing pegas sendiri ---
+  const N = 400, emb = mesh(new Float32Array(N*F)), cubes = [];
+  for(let i=0;i<N;i++) cubes.push({p:[(Math.random()-.5)*40,20+Math.random()*20,(Math.random()-.5)*40],v:[0,0,0],s:0,vs:0,c:[.5,.7,.3],k:46+Math.random()*60,t:[0,0,0],ts:0,tc:[.5,.7,.3],m:9});
+  const cache = {};
+  const cells = name=>cache[name] ||= (()=>{
+    let c = SHAPES[name]();
+    if(name !== "pile" && name !== "scatter") c.sort((a,b)=>a[1]-b[1]);
+    const lo=[1e9,1e9,1e9], hi=[-1e9,-1e9,-1e9];
+    c.forEach(v=>{ for(let k=0;k<3;k++){ lo[k]=Math.min(lo[k],v[k]); hi[k]=Math.max(hi[k],v[k]); } });
+    const fit = name === "scatter" ? 1 : 14/Math.max(14,hi[1]-lo[1]+1,hi[0]-lo[0]+1);
+    return {c:c.slice(0,N),lo,hi,fit,cy:name === "pile" ? 0 : (lo[1]+hi[1])/2};
+  })();
+  const setShape = (name,colors,count)=>{ // tanpa colors: warna kubus dipertahankan
+    const s = cells(name); colors = colors && colors.map(hex3);
+    const w = s.hi[0]-s.lo[0] || 1, use = Math.min(count || s.c.length,s.c.length);
+    cubes.forEach((q,i)=>{
+      const v = s.c[i%use], on = i < use;
+      q.t = [v[0]*s.fit,(v[1]-s.cy)*s.fit,v[2]*s.fit]; q.ts = on ? s.fit : 0;
+      if(name === "scatter") q.ts = .3+(i%5)*.12;
+      if(!v[4] && !colors) return;
+      if(v[4]) q.tc = hex3(v[4]);
+      else{ const f = clamp((v[0]-s.lo[0])/w)*(colors.length-1), a = Math.floor(f); q.tc = mix3(colors[a],colors[Math.min(a+1,colors.length-1)],f-a); }
+      if(v[3] === 2) q.tc = mix3(q.tc,[1,1,.9],.45);
+      q.m = v[3] === 2 ? 11 : 9;
+    });
+  };
+  const burst = power=>cubes.forEach(q=>{
+    const l = Math.hypot(...q.p)||1;
+    for(let k=0;k<3;k++) q.v[k] += (q.p[k]/l+(Math.random()-.5)*.8)*power*(.6+Math.random());
+  });
+  const rot = {y:0,vy:0,x:0,vx:0};
+
+  // --- partikel yang menghindar dari pointer, dan serpihan blok ---
+  const PN = small ? 60 : 130, DN = 48, dust = mesh(new Float32Array((PN+DN)*F));
+  const motes = Array.from({length:PN},(_,i)=>({h:[(Math.random()-.5)*36,(Math.random()-.3)*16,(Math.random()-.5)*36],o:[0,0,0],v:[0,0,0],f:i*1.7,s:.05+Math.random()*.09}));
+  const chips = Array.from({length:DN},()=>({p:[0,-99,0],v:[0,0,0],l:0,c:[1,1,1],s:.2}));
+  let chip = 0;
+
+  let cam = null;
+  const ray = (nx,ny)=>{ // kolom medan yang ditunjuk pointer
+    if(!cam) return null;
+    const d = cam.f.map((v,i)=>v+cam.r[i]*(nx-cam.sx)*cam.tx+cam.u[i]*(ny-cam.sy)*cam.ty), l = Math.hypot(...d);
+    for(let t=2;t<75;t+=.25){
+      const x = Math.round(cam.e[0]+d[0]/l*t), y = cam.e[1]+d[1]/l*t, z = Math.round(cam.e[2]+d[2]/l*t);
+      if(inside(x,z) && y < Math.max(H[at(x,z)],SEA)) return {x,z,y};
+    }
+    return null;
+  };
+  const dig = hit=>{
+    const i = at(hit.x,hit.z);
+    if(H[i] <= SEA || TOP[i] > H[i]) return false;
+    const c = [world[i*F+6],world[i*F+7],world[i*F+8]];
+    H[i]--; TOP[i]--;
+    [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{ if(inside(hit.x+a,hit.z+b)){ column(hit.x+a,hit.z+b); flush(at(hit.x+a,hit.z+b)); } });
+    for(let k=0;k<12;k++){
+      const q = chips[chip++%DN];
+      q.p = [hit.x+Math.random()-.5,H[i]+.5+Math.random()*.5,hit.z+Math.random()-.5];
+      q.v = [(Math.random()-.5)*5,3+Math.random()*4,(Math.random()-.5)*5]; q.l = 1; q.s = .14+Math.random()*.16;
+      q.c = k%3 ? [.42,.34,.23] : c;
+    }
+    return true;
+  };
+
+  gl.enable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST);
+
+  return {
+    rot,setShape,burst,ray,dig,cubes,
+    size(w,h){ if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; } },
+    sun(d){ // bayangan medan dihitung ulang hanya saat arah cahaya berubah
+      const l = Math.hypot(...d), n = d.map(v=>v/l);
+      if(n[0]*sunNow[0]+n[1]*sunNow[1]+n[2]*sunNow[2] > .995) return;
+      sunNow = n; relight(); flush(0,W*W);
+    },
+    draw(s,dt){
+      const w = canvas.width, h = canvas.height, asp = w/h, ty = Math.tan(s.fov/2), tx = ty*asp;
+      const sub = (a,b)=>a.map((v,i)=>v-b[i]), dot = (a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+      const unit = a=>{ const l = Math.hypot(...a); return a.map(v=>v/l); }, cross = (a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+      const f = unit(sub(s.tgt,s.eye)), r = unit(cross(f,[0,1,0])), u = cross(r,f), e = s.eye;
+      cam = {e,f,r,u,tx,ty,sx:s.sx,sy:s.sy};
+      const n = .3, fa = 160, A = (fa+n)/(n-fa), B = 2*fa*n/(n-fa);
+      // proyeksi x pandangan, digeser supaya emblem tidak menutupi teks
+      const row = (a,k,d)=>[a[0]*k-f[0]*-d,a[1]*k-f[1]*-d,a[2]*k-f[2]*-d,-dot(a,e)*k-dot(f,e)*d];
+      const X0 = row(r,1/tx,s.sx), Y0 = row(u,1/ty,s.sy), Z0 = [-f[0]*A,-f[1]*A,-f[2]*A,dot(f,e)*A+B], W0 = [...f,-dot(f,e)];
+      const VP = new Float32Array(16);
+      [X0,Y0,Z0,W0].forEach((q,i)=>q.forEach((v,j)=>VP[j*4+i] = v));
+      const proj = p=>{ const c = [X0,Y0,W0].map(q=>q[0]*p[0]+q[1]*p[1]+q[2]*p[2]+q[3]); return [c[0]/c[2],c[1]/c[2],c[2]]; };
+      const L = unit(s.sun), lamp = proj(s.pos);
+
+      // emblem
+      const cy = Math.cos(rot.y), sy = Math.sin(rot.y), cx = Math.cos(rot.x), sx = Math.sin(rot.x);
+      const M = [cy,0,-sy, sy*sx,cx,cy*sx, sy*cx,-sx,cy*cx];
+      cubes.forEach((q,i)=>{
+        const damp = 1.25*Math.sqrt(q.k);
+        for(let k=0;k<3;k++){ q.v[k] += ((q.t[k]-q.p[k])*q.k-q.v[k]*damp)*dt; q.p[k] += q.v[k]*dt; q.c[k] += (q.tc[k]-q.c[k])*(1-Math.exp(-dt*6)); }
+        q.vs += ((q.ts-q.s)*q.k-q.vs*damp)*dt; q.s = Math.max(0,q.s+q.vs*dt);
+        put(emb.data,i,q.p[0],q.p[1],q.p[2],q.s,q.s,q.s,q.c,q.m);
+      });
+      gl.bindBuffer(gl.ARRAY_BUFFER,emb.buf); gl.bufferSubData(gl.ARRAY_BUFFER,0,emb.data);
+
+      // partikel
+      const mc = s.night > .5 ? mix3(s.lamp,[1,.95,.6],.55) : [1,1,.86];
+      motes.forEach((q,i)=>{
+        const p = [0,1,2].map(k=>s.tgt[k]*.6+e[k]*.4+q.h[k]+q.o[k]+Math.sin(s.t*.35+q.f*(k+1))*1.4);
+        const c = proj(p);
+        if(s.ptr && c[2] > 0){
+          const dx = (c[0]-s.ptr[0])*asp, dy = c[1]-s.ptr[1], d = Math.hypot(dx,dy);
+          if(d < .32) for(let k=0;k<3;k++) q.v[k] += (r[k]*dx+u[k]*dy)/(d+.02)*(.32-d)*130*dt;
+        }
+        for(let k=0;k<3;k++){ q.v[k] += (-q.o[k]*7-q.v[k]*2.6)*dt; q.o[k] += q.v[k]*dt; }
+        const z = q.s*(.7+.3*Math.sin(s.t*2+q.f));
+        put(dust.data,i,p[0],p[1],p[2],z,z,z,mc,10);
+      });
+      chips.forEach((q,i)=>{
+        if(q.l > 0){ q.l -= dt*.9; q.v[1] -= 18*dt; for(let k=0;k<3;k++) q.p[k] += q.v[k]*dt; }
+        const z = q.l > 0 ? q.s*Math.min(1,q.l*3) : 0;
+        put(dust.data,PN+i,q.p[0],q.p[1],q.p[2],z,z,z,q.c,9);
+      });
+      gl.bindBuffer(gl.ARRAY_BUFFER,dust.buf); gl.bufferSubData(gl.ARRAY_BUFFER,0,dust.data);
+
+      const shared = p=>{
+        const q = p.u;
+        gl.useProgram(p.p);
+        gl.uniform3fv(q.uHA,s.ha); gl.uniform3fv(q.uHB,s.hb); gl.uniform3fv(q.uTop,s.top); gl.uniform3fv(q.uSunC,s.sunc);
+        gl.uniform3fv(q.uSun,L); gl.uniform3fv(q.uLampC,s.lamp); gl.uniform3fv(q.uEye,e);
+        gl.uniform4f(q.uGl,lamp[0],lamp[1],lamp[2] > 0 ? s.glow : 0,s.lampK); gl.uniform2f(q.uRes,w,h);
+        gl.uniform1f(q.uT,s.t); gl.uniform1f(q.uNight,s.night); gl.uniform1f(q.uDawn,s.dawn);
+      };
+      gl.viewport(0,0,w,h); gl.clear(gl.DEPTH_BUFFER_BIT);
+      shared(cube);
+      const q = cube.u, I = [1,0,0,0,1,0,0,0,1];
+      gl.uniformMatrix4fv(q.uVP,false,VP); gl.uniform3fv(q.uAmb,s.amb); gl.uniform1f(q.uFog,s.fog); gl.uniform1f(q.uGrid,s.grid);
+      gl.uniform3fv(q.uTorch,s.torch); gl.uniform1f(q.uTorchK,s.torchK); gl.uniform3fv(q.uLamp,s.pos); gl.uniform3fv(q.uPick,s.pick);
+      gl.uniform3fv(q.uKey,unit([0,1,2].map(k=>-f[k]*.55+u[k]*.75-r[k]*.4)));
+      gl.uniform1f(q.uHolo,0); gl.uniform1f(q.uGlitch,0);
+      gl.uniformMatrix3fv(q.uRot,false,I); gl.uniform3f(q.uOff,0,0,0); gl.uniform1f(q.uScl,1);
+      gl.bindVertexArray(land.vao); gl.drawArraysInstanced(gl.TRIANGLES,0,30,land.n);
+      gl.bindVertexArray(dust.vao); gl.drawArraysInstanced(gl.TRIANGLES,0,36,dust.n);
+      if(s.scl > .01){
+        gl.uniform1f(q.uHolo,s.holo); gl.uniform1f(q.uGlitch,s.glitch);
+        gl.uniformMatrix3fv(q.uRot,false,M); gl.uniform3fv(q.uOff,s.pos); gl.uniform1f(q.uScl,s.scl);
+        gl.bindVertexArray(emb.vao); gl.drawArraysInstanced(gl.TRIANGLES,0,36,N);
+      }
+      shared(skyP);
+      gl.uniform3fv(skyP.u.uF,f); gl.uniform3fv(skyP.u.uR,r); gl.uniform3fv(skyP.u.uU,u); gl.uniform4f(skyP.u.uProj,tx,ty,s.sx,s.sy);
+      gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES,0,3); gl.depthFunc(gl.LESS);
+      return lamp;
+    }
+  };
+}
+</script>
+
+<script>
+/* ============================================================
+   DATA TOKO: ubah harga, nama, dan kode warna di sini
+   code = format warna server (&#RRGGBB, &l tebal, &o miring, &n garis bawah)
+   ============================================================ */
+const ADMIN_NUMBER = "6281527114843";
+
+const rankData = [
+  {name:"Trace",    was:"",          price:0,      shape:"trace",    code:"&#E4DBC3&l&oT&#C0B9A7&l&or&#9B978B&l&oa&#77746E&l&oc&#525252&l&oe"},
+  {name:"Plinth",   was:"Warrior",   price:5000,   shape:"plinth",   code:"&#6C9B93&l&oP&#789E98&l&ol&#85A19C&l&oi&#91A4A1&l&on&#9EA7A5&l&ot&#AAAAAA&l&oh"},
+  {name:"Vault",    was:"Slayer",    price:10000,  shape:"vault",    code:"&#4E5067&l&oV&#3E4480&l&oa&#2E3798&l&ou&#1D2BB1&l&ol&#0D1EC9&l&ot"},
+  {name:"Crest",    was:"Elite",     price:20000,  shape:"crest",    code:"&#C8F9FB&l&oC&#8FA9C3&l&or&#55598A&l&oe&#868974&l&os&#B6B95D&l&ot"},
+  {name:"Spire",    was:"Emperor",   price:35000,  shape:"spire",    code:"&#1B26DA&l&oS&#6269D3&l&op&#A9ACCB&l&oi&#8886DC&l&or&#675FED&l&oe"},
+  {name:"Prism",    was:"Lord",      price:50000,  shape:"prism",    code:"&#47BBFA&l&oP&#61B2D3&l&or&#7BA8AB&l&oi&#9BB1B3&l&os&#BABABA&l&om"},
+  {name:"Monolith", was:"Overlord",  price:75000,  shape:"monolith", code:"&#242E35&l&oM&#314954&l&oo&#3E6372&l&on&#52728B&l&oo&#6781A4&l&ol&#7B90BD&l&oi&#88ABD6&l&ot&#94C6EF&l&oh"},
+  {name:"Aegis",    was:"Mythic",    price:120000, shape:"aegis",    code:"&#D0D5DB&l&oA&#E8DC26&l&oe&#E7E176&l&og&#E6E6C5&l&oi&#E5F197&l&os"},
+  {name:"Sovereign",was:"Celestial", price:250000, shape:"sovereign",holo:.6, code:"&#F08F57&l&oS&#D86C87&l&oo&#C149B8&l&ov&#A926E8&l&oe&#953085&l&or&#813921&l&oe&#953828&l&oi&#A83830&l&og&#BC3737&l&on"},
+  {name:"Titan",    was:"",          price:400000, shape:"titan",    holo:1,  code:"&#FFF300&l&o&n✧&#FDF843&l&o&nT&#FBFD85&l&o&ni&#FFFFF1&l&o&nt&#FDFFBB&l&o&na&#FBFF85&l&o&nn&#FFF300&l&o&n✧"}
+];
+
+const staffData = [
+  {name:"Anvony", role:"Helper",  code:"&#00FF21&l&o&n✧&#00E858&l&o&nA&#00D08F&l&o&nn&#00D38C&l&o&nv&#00D588&l&o&no&#00D9E0&l&o&nn&#00D8E1&l&o&ny&#00D7E2&l&o&n✧"},
+  {name:"Artisan",role:"Builder", code:"&#0100CB&l&o&n✧&#0154CB&l&o&nA&#00A7CB&l&o&nr&#00B9B5&l&o&nt&#00CB9F&l&o&ni&#07A45D&l&o&ns&#0D7C1A&l&o&na&#0F8B1E&l&o&nn&#119922&l&o&n✧"},
+  {name:"Archon", role:"Admin",   code:"&#FF0000&l&o&n✧&#C00606&l&o&nA&#810B0B&l&o&nr&#630621&l&o&nc&#440037&l&o&nh&#72076F&l&o&no&#7F0685&l&o&nn&#8C049B&l&o&n✧"}
+];
+
+// crop = titik fokus foto (x, y, zoom)
+const kitData = [
+  {name:"Spire",    was:"Emperor",  price:5000,  photo:"photo-1775342989464-623409a8eead", crop:[.5,.5,1.35]},
+  {name:"Prism",    was:"Lord",     price:8500,  photo:"photo-1786192442781-bd3c12291c6c", crop:[.88,.78,1.9]},
+  {name:"Monolith", was:"Overlord", price:10000, photo:"photo-1639762681057-408e52192e55", crop:[.48,.5,1.15]},
+  {name:"Aegis",    was:"Mythic",   price:11500, photo:"photo-1775342989493-19b08cfae687", crop:[.42,.42,1.7]},
+  {name:"Sovereign",was:"Celestial",price:16000, photo:"photo-1786192442781-bd3c12291c6c", crop:[.13,.52,1.9]}
+];
+
+const MONEY_PER_STEP = 50000;
+const PRICE_PER_STEP = 1000;
+
+let currentOrder = null;
+let moneySteps = 1;
+
+const $ = id=>document.getElementById(id);
+const FX = document.documentElement.classList.contains("fx");
+const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+function rupiah(number){
+  return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(number);
+}
+
+function numberFormat(number){
+  return new Intl.NumberFormat("id-ID").format(number);
+}
+
+/* ---------- Kode warna server -> HTML ---------- */
+function parseCode(code){
+  return [...code.matchAll(/&#([0-9a-f]{6})((?:&[klmnor])*)([^&]*)/gi)]
+    .map(([,hex,flags,text])=>({hex:"#"+hex,flags,text}));
+}
+const brightness = hex=>{
+  const [r,g,b] = hex3(hex).map(v=>v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+  return .2126*r+.7152*g+.0722*b;
+};
+function rankName(item,suffix=""){
+  const runs = parseCode(item.code), rim = runs.some(r=>brightness(r.hex) < .11); // huruf gelap diberi tepi terang agar terbaca
+  return `<span class="mc glitch${rim ? " rim" : ""}" aria-hidden="true">${runs.map(r=>
+    `<span style="color:${r.hex};${r.flags.includes("o") ? "font-style:italic;" : ""}${r.flags.includes("n") ? "border-bottom:.0625em solid;" : ""}">${r.text}</span>`
+  ).join("")}</span><span class="sr">${item.name}${suffix}</span>`;
+}
+const colorsOf = item=>parseCode(item.code).map(r=>r.hex);
+const midColor = item=>{ const c = colorsOf(item).map(hex3), s = c.reduce((a,b)=>a.map((v,i)=>v+b[i])), m = Math.max(...s); return s.map(v=>v/m); };
+const css = c=>`rgb(${c.map(v=>Math.round(v*255)).join()})`;
+
+/* ---------- Render toko ---------- */
+function shapeIcon(item){ // siluet depan emblem untuk slot hotbar
+  const front = new Map(), colors = colorsOf(item).map(hex3), c = document.createElement("canvas");
+  SHAPES[item.shape]().forEach(([x,y,z,kind])=>{
+    const k = Math.round(x)+","+Math.round(y), old = front.get(k);
+    if(!old || z > old.z) front.set(k,{x:Math.round(x),y:Math.round(y),z,kind});
+  });
+  const all = [...front.values()], xs = all.map(v=>v.x), ys = all.map(v=>v.y);
+  const x0 = Math.min(...xs), y1 = Math.max(...ys);
+  c.width = Math.max(...xs)-x0+1; c.height = y1-Math.min(...ys)+1;
+  const g = c.getContext("2d");
+  all.forEach(v=>{
+    const f = (v.x-x0)/(c.width-1)*(colors.length-1), a = Math.floor(f);
+    let q = mix3(colors[a],colors[Math.min(a+1,colors.length-1)],f-a);
+    q = mix3(q,[1,1,1],v.kind === 2 ? .6 : front.has(v.x+","+(v.y+1)) ? .12 : .34);
+    g.fillStyle = css(q); g.fillRect(v.x-x0,y1-v.y,1,1);
+  });
+  return c;
+}
+
+function renderRanks(){
+  const ladder = $("rankLadder"), bar = $("hotbar");
+
+  rankData.forEach((rank,index)=>{
+    const li = document.createElement("li");
+    li.className = "rank";
+    li.innerHTML = `
+      <p class="rank-was">${rank.was ? `Dulu <b>${rank.was}</b>` : rank.price ? "<b>Rank baru</b>" : "<b>Rank default</b>"}</p>
+      <h3>${rankName(rank)}</h3>
+      <p class="rank-price px">${rank.price ? rupiah(rank.price) : "Gratis"}</p>
+      <p class="rank-desc">${rank.price ? "Permanent Server Rank" : "Otomatis kamu dapat saat pertama kali join."}</p>
+      ${rank.price ? `<button class="btn" data-mag onclick="selectOrder('Rank','${rank.name}',${rank.price})">Pilih ${rank.name}</button>` : ""}
+    `;
+    ladder.appendChild(li);
+
+    const slot = document.createElement("button");
+    slot.className = "slot";
+    slot.style.setProperty("--c",css(midColor(rank)));
+    slot.setAttribute("aria-label",`${rank.name}, ${rank.price ? rupiah(rank.price) : "gratis"}`);
+    slot.appendChild(shapeIcon(rank));
+    slot.onclick = ()=>pickRank(index);
+    bar.appendChild(slot);
+  });
+
+  $("staffList").innerHTML = staffData.map((s,i)=>`
+    <li class="slab lit" data-r="focus" style="--d:${i*130}ms;--c:${css(midColor(s))}">${rankName(s)}<p>${s.role}</p></li>
+  `).join("");
+}
+
+function renderKits(){
+  $("kitGrid").innerHTML = kitData.map((kit,i)=>{
+    const rank = rankData.find(r=>r.name === kit.name), [x,y,z] = kit.crop;
+    const src = w=>`https://images.unsplash.com/${kit.photo}?auto=format&fit=crop&crop=focalpoint&fp-x=${x}&fp-y=${y}&fp-z=${z}&w=${w}&h=${w*1.25}&q=70`;
+    return `
+    <div class="kit" data-r="depth" style="--d:${i*110}ms">
+      <article class="kit-card slab lit" style="--c:${css(midColor(rank))}">
+        <div class="shot">
+          <img src="${src(320)}" srcset="${src(320)} 320w, ${src(560)} 560w" sizes="260px" width="320" height="400" loading="lazy" alt="">
+        </div>
+        <div class="kit-body">
+          <h3>${rankName(rank," Kit")}</h3>
+          <p class="kit-price px">${rupiah(kit.price)}</p>
+          <p class="kit-note">Dulu ${kit.was} Kit.<br>Kit only, tanpa rank permanen.</p>
+          <button class="btn" onclick="selectOrder('Kit','${kit.name} Kit',${kit.price})" aria-label="Pilih ${kit.name} Kit">Pilih Kit</button>
+        </div>
+      </article>
+    </div>`;
+  }).join("");
+}
+
+function changeMoney(change){
+  moneySteps = Math.max(1,moneySteps+change);
+  updateMoney();
+}
+
+function updateMoney(){
+  $("moneyAmount").textContent = numberFormat(moneySteps*MONEY_PER_STEP);
+  $("moneyPrice").textContent = rupiah(moneySteps*PRICE_PER_STEP);
+  const range = $("moneyRange");
+  range.value = moneySteps;
+  range.style.setProperty("--fill",(range.value-1)/99*100+"%");
+  range.setAttribute("aria-valuetext",numberFormat(moneySteps*MONEY_PER_STEP)+" money");
+}
+
+function selectMoneyOrder(){
+  selectOrder("Money In Game",`${numberFormat(moneySteps*MONEY_PER_STEP)} Money`,moneySteps*PRICE_PER_STEP);
+}
+
+/* ---------- Order ---------- */
+function selectOrder(type,name,price){
+  currentOrder = {type,name,price};
+  $("orderEmpty").style.display = "none";
+  $("orderSummary").classList.add("active");
+  $("orderForm").style.display = "block";
+  $("orderBox").classList.add("ready");
+  $("sumName").textContent = `${type} · ${name}`;
+  $("sumPrice").textContent = rupiah(price);
+  go("#order",FINE ? $("gamertag") : null);
+}
+
+function clearOrder(){
+  currentOrder = null;
+  $("orderEmpty").style.display = "block";
+  $("orderSummary").classList.remove("active");
+  $("orderForm").style.display = "none";
+  $("orderBox").classList.remove("ready");
+}
+
+function buildOrderMessage(){
+  if(!currentOrder) return null;
+
+  const gamertag = $("gamertag").value.trim();
+  const platform = $("platform").value;
+
+  if(!gamertag){
+    showToast("Masukkan gamertag dulu.");
+    $("gamertag").focus();
+    return null;
+  }
+
+  return `Halo admin PlayNetwork SMP 👋
+
+Saya ingin melakukan order.
+
+Produk: ${currentOrder.type}
+Item: ${currentOrder.name}
+Harga: ${rupiah(currentOrder.price)}
+
+Gamertag: ${gamertag}
+Platform: ${platform}
+
+Mohon diproses jika sudah tersedia.`;
+}
+
+function sendOrder(){
+  const message = buildOrderMessage();
+  if(!message) return;
+  window.open(`https://wa.me/${ADMIN_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+
+async function copyOrder(){
+  const message = buildOrderMessage();
+  if(message) copyText(message,"Pesan order berhasil disalin.");
+}
+
+async function copyText(text,done="Berhasil disalin."){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch{
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  showToast(done);
+}
+
+function showToast(message){
+  document.querySelector(".toast")?.remove();
+  const toast = document.createElement("div");
+  toast.className = "toast slab";
+  toast.dataset.tone = "dark";
+  toast.setAttribute("role","status");
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),2400);
+}
+
+/* ---------- Gambar piksel: ubin tanah, masker, logo cadangan ---------- */
+function pixels(w,h,paint){
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const v = paint(x,y); if(v){ g.fillStyle = v; g.fillRect(x,y,1,1); } }
+  return c;
+}
+const pick = list=>list[Math.floor(Math.random()*list.length)];
+const DIRT = ["#4a3c28","#53442e","#5d4c33","#423522"], STONE = ["#4c574e","#556157","#455046","#5e6a5f"], TURF = ["#7ab038","#8ac63f","#6a9c33","#96cf47"];
+const fringe = Array.from({length:16},()=>3+Math.floor(Math.random()*4));
+const TILES = {
+  grass:pixels(16,16,(x,y)=>pick(y < fringe[x] ? TURF : DIRT)),
+  dirt:pixels(16,16,()=>pick(DIRT)),
+  stone:pixels(16,16,(x,y)=>(y%8 === 7 || (x+(y > 7 ? 8 : 0))%16 === 15) ? "#36413a" : pick(STONE)),
+  deep:pixels(16,16,(x,y)=>(y%8 === 7 || (x+(y > 7 ? 8 : 0))%16 === 15) ? "#0c1511" : pick(["#18251e","#1d2c24","#142019","#223329"]))
+};
+document.documentElement.style.setProperty("--dirt",`url(${TILES.dirt.toDataURL()})`);
+document.documentElement.style.setProperty("--grass",`url(${pixels(16,16,(x,y)=>y < fringe[x]+1 ? pick(TURF) : null).toDataURL()})`);
+
+function maskStrip(cols,rows){ // 12 bingkai: kosong -> penuh, blok demi blok
+  const S = 10, n = cols*rows;
+  const cells = Array.from({length:n},(_,i)=>({x:i%cols,y:Math.floor(i/cols),k:Math.hypot(i%cols/cols-.5,Math.floor(i/cols)/rows-.5)+Math.random()*.5})).sort((a,b)=>a.k-b.k);
+  const c = document.createElement("canvas"); c.width = cols*S*12; c.height = rows*S;
+  const g = c.getContext("2d");
+  for(let f=1;f<12;f++) cells.slice(0,Math.ceil(n*f/11)).forEach(v=>g.fillRect((f*cols+v.x)*S,v.y*S,S,S));
+  return `url(${c.toDataURL()})`;
+}
+
+function logoFallback(img){ // dipakai jika icon-pnet.png tidak ditemukan
+  img.onerror = null;
+  img.style.cssText = "transform:none;image-rendering:pixelated;padding:8%;object-fit:contain";
+  img.src = pixels(13,15,(x,y)=>LOGO_COLOR[LOGO[y][x]]).toDataURL();
+}
+
+/* ============================================================
+   SUTRADARA: adegan, kamera, cahaya
+   ============================================================ */
+const P = {
+  dawn:  {ha:"#fbf5d2",hb:"#a5c587",top:"#cddba8",sunc:"#d3bf86",amb:"#aebd99",sun:[-.62,.36,-.70],night:0,dawn:1,fog:.0165},
+  day:   {ha:"#eef5dc",hb:"#b7dbc0",top:"#8cc6ad",sunc:"#cfc79c",amb:"#a3bbae",sun:[.45,.85,.38],night:0,dawn:.3,fog:.0145},
+  dusk:  {ha:"#efb871",hb:"#4f6e59",top:"#1f3a33",sunc:"#d98d4a",amb:"#5d6b5e",sun:[-.8,.24,-.45],night:.25,dawn:0,fog:.0165},
+  night: {ha:"#16302a",hb:"#0a1713",top:"#040a08",sunc:"#3a4f4c",amb:"#20332c",sun:[.45,.62,.5],night:1,dawn:0,fog:.0185},
+  village:{ha:"#2a4b47",hb:"#0d2020",top:"#050e11",sunc:"#4a6467",amb:"#2a4041",sun:[-.5,.42,-.75],night:1,dawn:0,fog:.0165},
+  cave:  {ha:"#1c4a2e",hb:"#0a1a11",top:"#030806",sunc:"#3c5745",amb:"#1f3427",sun:[.3,.8,.5],night:1,dawn:0,fog:.02},
+  moon:  {ha:"#203f42",hb:"#0b1b1e",top:"#050b13",sunc:"#5c7780",amb:"#24383c",sun:[-.25,.42,-.87],night:1,dawn:0,fog:.0165},
+  dawn2: {ha:"#fdeec2",hb:"#a9c78a",top:"#c6d8a4",sunc:"#dfbc7c",amb:"#a9b48d",sun:[.7,.34,-.62],night:0,dawn:1,fog:.0165}
+};
+Object.values(P).forEach(p=>["ha","hb","top","sunc","amb"].forEach(k=>p[k] = hex3(p[k])));
+
+const LIME = hex3("#96cf47");
+const wide = ()=>innerWidth > 760;
+const orbit = (r,h,a)=>[Math.sin(a)*r,h,Math.cos(a)*r];
+let rankIndex = -1;
+
+// setiap adegan mengembalikan posisi kamera, cahaya, dan emblem untuk progres t (0..1)
+const SCENES = {
+  hero(t){
+    const e = smooth(0,1,t), w = wide();
+    return {...P.dawn,eye:mix3([-15,17,39],[-4,14,15],e),tgt:mix3([0,13.5,0],[0,15,-6],e),sx:w ? .44*(1-e) : 0,sy:w ? .20 : .40,
+      shape:t < .5 ? "pnet" : "scatter",scl:w ? .78 : .60,pos:[0,15,0],lamp:LIME,glow:.12,lampK:0,grid:0,drag:t < .5};
+  },
+  join(t){
+    return {...P.day,eye:mix3([30,33,34],[-12,27,40],t),tgt:mix3([4,6,2],[0,6,-2],t),sx:wide() ? .1 : 0,sy:.05,shape:"scatter",scl:0,pos:[0,15,0],lamp:LIME,glow:0,lampK:0,grid:0};
+  },
+  title(t){
+    return {...P.dusk,eye:mix3([-14,22,38],[6,15,30],t),tgt:[0,11,0],sx:0,sy:0,shape:"scatter",scl:0,pos:[0,15,0],lamp:hex3("#ffb469"),glow:0,lampK:0,grid:.0};
+  },
+  rank(t,q){
+    const i = Math.max(0,rankIndex), r = rankData[i], c = midColor(r), a = -1.25+q*1.75, w = wide();
+    const n = P.night;
+    return {...n,ha:mix3(n.ha,c,.20),hb:mix3(n.hb,c,.07),eye:orbit(23,16.5,a),tgt:[0,14.4,0],sx:w ? .40 : 0,sy:w ? .10 : .40,
+      shape:r.shape,colors:colorsOf(r),scl:FX ? (w ? .80 : .62) : 0,pos:[0,15,0],lamp:c,glow:.62,lampK:1.5,grid:.85,holo:r.holo || 0,drag:true};
+  },
+  staff(t){
+    return {...P.night,eye:orbit(mix(36,46,t),24,2.1+t*.25),tgt:[0,9,0],sx:0,sy:0,shape:"titan",colors:["#00ff21","#00cb9f","#8c049b"],scl:0,pos:[0,15,0],lamp:hex3("#2fd68a"),glow:.18,lampK:.8,grid:.7};
+  },
+  kit(t){
+    return {...P.village,eye:mix3([31,13.5,27],[13,15,26],t),tgt:[21.5,9.5,7],sx:0,sy:wide() ? .12 : .16,shape:"scatter",scl:0,pos:[22,13,8],lamp:hex3("#ffb55e"),glow:.0,lampK:1.5,grid:0};
+  },
+  money(t){
+    const w = wide();
+    return {...P.cave,eye:orbit(18.5,14.5,.5+t*.5),tgt:[0,9.4,0],sx:w ? .46 : 0,sy:w ? -.06 : .64,shape:"pile",colors:["#1f9d58","#4fd07a","#c3f26e"],count:10+Math.round(moneySteps*3.9),
+      scl:w ? .62 : .42,pos:[0,7.35,0],lamp:hex3("#63e58c"),glow:.42,lampK:2,grid:0,still:true};
+  },
+  refund(t){
+    return {...P.moon,eye:mix3([11,17,24],[9,20,22],t),tgt:mix3([4,19,0],[2,28,-4],t),sx:wide() ? .5 : .25,sy:0,shape:"scatter",scl:0,pos:[0,9,0],lamp:[.6,.8,.85],glow:0,lampK:0,grid:0};
+  },
+  order(t){
+    return {...P.dawn2,eye:mix3([20,16,33],[9,17,31],t),tgt:[0,13,0],sx:0,sy:.06,shape:"scatter",scl:0,pos:[0,15,0],lamp:LIME,glow:0,lampK:0,grid:0};
+  },
+  community(t){ // logo tersusun lagi sebagai penutup
+    const w = wide();
+    return {...P.dawn2,eye:mix3([9,17,31],[-5,21,36],t),tgt:[0,12,0],sx:w ? .52 : 0,sy:w ? .24 : -.72,shape:"pnet",scl:w ? .56 : .36,pos:[0,15,0],lamp:LIME,glow:.1,lampK:0,grid:0,drag:true};
+  }
+};
+
+let sections = [], view = {w:0,h:0};
+function measure(){
+  view = {w:innerWidth,h:innerHeight};
+  sections = [...document.querySelectorAll("[data-scene]")].map(el=>{
+    const r = el.getBoundingClientRect();
+    return {el,name:el.dataset.scene,top:r.top+scrollY,h:r.height,cut:"cut" in el.dataset,glitch:"glitch" in el.dataset};
+  });
+}
+
+let world = null;
+try{ world = createWorld($("world"),!wide()); }catch(err){ console.warn("WebGL tidak tersedia:",err); }
+const flat = ()=>{ world = null; document.documentElement.classList.add("no-gl"); }; // toko tetap jalan tanpa 3D
+if(world) $("world").addEventListener("webglcontextlost",flat); else flat();
+
+const ARR = ["eye","tgt","sun","ha","hb","top","sunc","amb","lamp","pos"], NUM = ["sx","sy","night","dawn","fog","glow","lampK","grid","scl","holo"];
+let cam = null, sceneName = "", shapeKey = "", glitch = 0, lampAt = [0,0,1];
+let quality = 1, slow = 0, focusAt = FX ? Infinity : 0;
+const ptr = {x:0,y:0,on:false,ui:false,down:null,torch:[0,40,0],k:0,hit:null};
+
+function direct(now,dt,still){
+  const y = scrollY, mid = y+view.h*.5;
+  const s = sections.findLast(q=>q.top <= mid) || sections[0];
+  const t = clamp((y+view.h-s.top)/(s.h+view.h)), q = clamp((y-s.top)/Math.max(1,s.h-view.h));
+  if(s.name === "rank") showRank(Math.min(rankData.length-1,Math.floor(q*rankData.length)));
+  const want = SCENES[s.name](s.name === "hero" ? q : t,q);
+  want.holo ||= 0;
+
+  const cut = !cam || (s.name !== sceneName && (still || s.cut));
+  if(!cam) cam = {};
+  const a = cut ? 1 : 1-Math.exp(-dt*3.4), b = cut ? 1 : 1-Math.exp(-dt*2.6);
+  ARR.forEach(k=>cam[k] = cam[k] ? mix3(cam[k],want[k],k === "eye" || k === "tgt" ? a : b) : [...want[k]]);
+  NUM.forEach(k=>cam[k] = cam[k] === undefined ? want[k] : mix(cam[k],want[k],b));
+  if(cut && s.glitch) glitch = 1;
+  sceneName = s.name;
+  document.body.dataset.scene = s.name;
+
+  const key = want.shape+(want.count || "")+(want.colors || "");
+  if(world && key !== shapeKey){ world.setShape(want.shape,want.colors,want.count); shapeKey = key; }
+  if(world) world.sun(want.sun);
+  return {want,s,q,t};
+}
+
+function drawWorld(now,dt,want){
+  const px = ptr.on ? ptr.x : 0, py = ptr.on ? ptr.y : 0;
+  // pointer = obor: menerangi medan di bawahnya
+  ptr.hit = ptr.on && !ptr.ui ? world.ray(px,py) : null;
+  if(ptr.hit) ptr.torch = mix3(ptr.torch,[ptr.hit.x,ptr.hit.y+2,ptr.hit.z],1-Math.exp(-dt*12));
+  ptr.k = mix(ptr.k,ptr.hit ? mix(.18,1.5,cam.night) : 0,1-Math.exp(-dt*6));
+
+  // emblem: pegas yang mengembalikan rotasi setelah diseret
+  const r = world.rot;
+  if(!ptr.down?.spin){
+    let d = (want.still ? now/9000 : Math.atan2(cam.eye[0]-cam.pos[0],cam.eye[2]-cam.pos[2])+Math.sin(now/2600)*.38+px*.35)-r.y; d -= Math.round(d/6.283)*6.283;
+    r.vy += (d*7-r.vy*1.7)*dt; r.y += r.vy*dt;
+    r.vx += ((want.still ? 0 : .06-py*.16)-r.x)*22*dt-r.vx*4*dt; r.x += r.vx*dt;
+  }
+  glitch = Math.max(0,glitch-dt*3.4);
+
+  const f = [0,1,2].map(k=>cam.tgt[k]-cam.eye[k]), l = Math.hypot(f[0],f[2])||1, side = [-f[2]/l,0,f[0]/l];
+  const eye = cam.eye.map((v,k)=>v+side[k]*px*.9+(k === 1 ? py*.5+Math.sin(now/3100)*.12 : 0));
+  const step = (now-focusAt)/1000, ramp = step < 0 ? .045 : step < .75 ? [.045,.07,.12,.22,.45][Math.floor(step/.15)] : 1; // piksel besar -> tajam
+  const dpr = Math.min(devicePixelRatio || 1,wide() ? 1.75 : 1.6)*quality*ramp;
+  world.size(Math.round(view.w*dpr),Math.round($("world").clientHeight*dpr));
+  lampAt = world.draw({...cam,eye,t:now/1000,fov:wide() ? .74 : .98,torch:ptr.torch,torchK:ptr.k,
+    ptr:ptr.on ? [px,py] : null,pick:ptr.hit && ptr.hit.y > SEA-1 ? [ptr.hit.x,1,ptr.hit.z] : [0,0,0],glitch:glitch > 0 ? glitch : 0},dt);
+}
+
+/* ---------- Rank: hotbar, scroll, dan angka di keyboard ---------- */
+const rankItems = ()=>$("rankLadder").children;
+function showRank(i){
+  if(i === rankIndex) return;
+  if(rankIndex >= 0){ rankItems()[rankIndex].classList.remove("on"); glitch = 1; }
+  rankIndex = i;
+  rankItems()[i].classList.add("on");
+  [...$("hotbar").children].forEach((b,k)=>b.setAttribute("aria-pressed",k === i));
+}
+function pickRank(i){
+  const s = sections.find(q=>q.name === "rank");
+  scrollTo(0,s.top+(s.h-view.h)*(i+.5)/rankData.length); // panggung terkunci, jadi hanya isinya yang berganti
+  $("say").textContent = $("hotbar").children[i].getAttribute("aria-label");
+}
+
+/* ---------- Transisi antar adegan: lapisan tanah melintasi layar ---------- */
+const wipe = $("wipe"), wctx = wipe.getContext("2d");
+const jitter = Array.from({length:60},()=>Math.random());
+let wipeP = 0, travel = null;
+function drawWipe(p){
+  if(p <= 0 || p >= 1){ if(wipeP){ wipe.style.visibility = "hidden"; wipeP = 0; } return; }
+  wipeP = p;
+  wipe.style.visibility = "visible";
+  const w = view.w, h = view.h, S = Math.ceil(w/(w > 760 ? 15 : 7)), rows = Math.ceil(h*1.5/S)+3;
+  if(wipe.width !== w || wipe.height !== h){ wipe.width = w; wipe.height = h; }
+  wctx.imageSmoothingEnabled = false;
+  wctx.clearRect(0,0,w,h);
+  const top = h+S-p*(h+S*4+rows*S);
+  for(let c=0;c*S<w;c++) for(let r=0;r<rows;r++){
+    const y = Math.round(top+(r+Math.floor(jitter[c]*2.99))*S);
+    if(y > h || y < -S) continue;
+    wctx.drawImage(r === 0 ? TILES.grass : r < 3+jitter[c+20]*2 ? TILES.dirt : r > rows-4-jitter[c+30]*3 ? TILES.deep : TILES.stone,c*S,y,S,S);
+  }
+}
+function scrollWipe(){
+  const y = scrollY;
+  for(const s of sections) if(s.cut){ const p = 1-(s.top-y)/view.h; if(p > 0 && p < 1) return p; }
+  return 0;
+}
+
+function go(hash,focusEl,back){
+  const el = document.querySelector(hash);
+  const land = ()=>{
+    measure();
+    scrollTo(0,hash === "#top" ? 0 : el.getBoundingClientRect().top+scrollY);
+    (focusEl || el).focus({preventScroll:true});
+  };
+  if(!back && hash !== location.hash) history.pushState(null,"",hash);
+  if(!FX) return land();
+  travel = {start:performance.now(),land};
+}
+function travelWipe(now){
+  const t = now-travel.start;
+  if(t < 460) return Math.max(.001,.5*(t/460)**2);
+  if(travel.land){ travel.land(); travel.land = null; travel.start = now-460; cam = null; return .5; }
+  const e = Math.min(1,(t-520)/620);
+  if(e >= 1){ travel = null; return 0; }
+  return e < 0 ? .5 : .5+.5*(1-(1-e)**2);
+}
+
+/* ---------- Pegas untuk elemen DOM ---------- */
+const spring = (o,k,target,stiff,damp,dt)=>{ const v = "v"+k; o[v] = (o[v]||0)+((target-(o[k]||0))*stiff-(o[v]||0)*damp)*dt; o[k] = (o[k]||0)+o[v]*dt; return o[k]; };
+const mags = [], tilts = [], aim = {x:0,y:0,w:34,h:34}, drift = [];
+let aimEl = null, mouse = {x:-1e3,y:-1e3};
+
+function animateDom(dt,s,q){
+  // tombol magnetik
+  if(FINE) mags.forEach(m=>{
+    const r = m.el.getBoundingClientRect(), cx = r.left+r.width/2-(m.x||0), cy = r.top+r.height/2-(m.y||0);
+    const dx = mouse.x-cx, dy = mouse.y-cy, near = r.width && Math.abs(dx) < r.width/2+46 && Math.abs(dy) < r.height/2+46;
+    const x = spring(m,"x",near ? dx*.26 : 0,190,15,dt), y = spring(m,"y",near ? dy*.34 : 0,190,15,dt);
+    if(near || Math.abs(x)+Math.abs(y) > .05 || m.live){ m.live = near; m.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
+  });
+  // kartu kit: miring ke pointer di desktop, ke posisi geser di HP
+  if(s.name === "kit") tilts.forEach(c=>{
+    let tx = c.tx||0, ty = c.ty||0;
+    if(!FINE || !wide()){ const r = c.el.getBoundingClientRect(); tx = 0; ty = clamp((r.left+r.width/2-view.w/2)/view.w,-1,1)*-34; }
+    const rx = spring(c,"rx",tx,130,13,dt), ry = spring(c,"ry",ty,130,13,dt);
+    c.el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  });
+  // parallax foto
+  drift.forEach(d=>{
+    const r = d.el.parentElement.getBoundingClientRect();
+    if(r.bottom > -200 && r.top < view.h+200) d.el.style.translate = `0 ${((r.top+r.height/2-view.h/2)*d.k).toFixed(1)}px`;
+  });
+  // judul pembuka memudar keluar fokus
+  if(s.name === "hero"){
+    const e = smooth(.35,.95,q), pin = $("heroPin");
+    pin.style.opacity = 1-e; pin.style.filter = e > .01 && e < 1 ? `blur(${(e*14).toFixed(1)}px)` : ""; pin.style.translate = `0 ${(-e*70).toFixed(1)}px`;
+    pin.style.visibility = e >= 1 ? "hidden" : "";
+  }
+  // foto kartu judul membesar sampai memenuhi layar
+  const tc = sections.find(v=>v.name === "title"), k = (scrollY-tc.top)/(tc.h-view.h);
+  if(k > -1 && k < 1.6){
+    const e = smooth(-.35,.5,k), m = wide() ? [27,30] : [30,12];
+    $("titleShot").style.clipPath = `inset(${(m[0]*(1-e)).toFixed(2)}% ${(m[1]*(1-e)).toFixed(2)}%)`;
+    $("titleShot").firstElementChild.style.transform = `scale(${(1.4-.32*clamp(k*.7+.3)).toFixed(3)})`;
+  }
+  // pembidik
+  if(FINE){
+    const r = aimEl?.isConnected ? aimEl.getBoundingClientRect() : null;
+    const g = r ? [r.left-7,r.top-7,r.width+14,r.height+14] : [mouse.x-17,mouse.y-17,34,34];
+    ["x","y","w","h"].forEach((k,i)=>spring(aim,k,g[i],r ? 330 : 520,r ? 26 : 36,dt));
+    const a = $("aim").style;
+    a.transform = `translate(${aim.x.toFixed(1)}px,${aim.y.toFixed(1)}px)`; a.width = Math.max(12,aim.w)+"px"; a.height = Math.max(12,aim.h)+"px";
+  }
+}
+
+/* ---------- Loop utama ---------- */
+const waiting = new Set();
+let last = 0;
+function frame(now){
+  const dt = Math.min(.034,(now-last)/1000 || .016);
+  // turunkan resolusi 3D bila perangkat kewalahan
+  if(now-last < 400 && now > focusAt+1500){
+    slow = slow*.96+(now-last)*.04;
+    if(slow > 25 && quality > .45){ quality *= .82; slow = 14; }
+  }
+  last = now;
+  const p = travel ? travelWipe(now) : scrollWipe();
+  const {want,s,q} = direct(now,dt);
+  if(world) drawWorld(now,dt,want);
+  drawWipe(p);
+  animateDom(dt,s,q);
+  if(p < .3 || p > .64){ waiting.forEach(el=>el.classList.add("in")); waiting.clear(); }
+  $("sunbar").style.transform = `scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-view.h))})`;
+  requestAnimationFrame(frame);
+}
+function stillFrame(){ // mode hemat gerak: satu gambar diam per adegan
+  const {want} = direct(6e3,.03,true);
+  if(world){ world.cubes.forEach(q=>{ q.p = [...q.t]; q.s = q.ts; q.c = [...q.tc]; }); drawWorld(6e3,0,want); }
+  $("sunbar").style.transform = `scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-view.h))})`;
+}
+
+/* ---------- Mulai ---------- */
+function splitText(h){
+  const text = h.textContent.trim().replace(/\s+/g," ");
+  let i = 0;
+  const walk = node=>[...node.childNodes].forEach(n=>{
+    if(n.nodeType !== 3) return walk(n);
+    const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(w=>{
+      if(!w.trim()){ if(w) f.append(" "); return; }
+      const word = document.createElement("span"); word.className = "word";
+      [...w].forEach(c=>{ const e = document.createElement("span"); e.className = "ch"; e.style.setProperty("--i",i++); e.textContent = c; word.append(e); });
+      f.append(word);
+    });
+    n.replaceWith(f);
+  });
+  walk(h);
+  const inner = document.createElement("span"), sr = document.createElement("span");
+  inner.setAttribute("aria-hidden","true"); inner.append(...h.childNodes);
+  sr.className = "sr"; sr.textContent = text;
+  h.removeAttribute("aria-label"); h.append(inner,sr);
+}
+
+function init(){
+  renderRanks();
+  renderKits();
+  updateMoney();
+  $("moneyRange").oninput = e=>{ moneySteps = +e.target.value; updateMoney(); };
+  document.querySelectorAll(".shot img").forEach(img=>img.addEventListener("error",()=>img.style.visibility = "hidden"));
+
+  $("motionBtn").textContent = FX ? "Matikan animasi" : "Nyalakan animasi";
+  $("motionBtn").onclick = ()=>{ try{ localStorage.setItem("pnet-motion",FX ? "off" : "on"); }catch{} location.reload(); };
+
+  document.addEventListener("click",e=>{
+    const a = e.target.closest('a[href^="#"]');
+    if(a){ e.preventDefault(); go(a.getAttribute("href")); }
+  });
+  addEventListener("popstate",()=>go(location.hash || "#top",null,true));
+
+  // penanda menu
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const spy = new IntersectionObserver(es=>es.forEach(e=>{
+    const a = links.find(l=>l.hash === "#"+e.target.id);
+    e.isIntersecting ? a.setAttribute("aria-current","true") : a.removeAttribute("aria-current");
+  }),{rootMargin:"-50% 0px -50% 0px"});
+  links.forEach(l=>spy.observe(document.querySelector(l.hash)));
+
+  measure();
+  new ResizeObserver(measure).observe(document.body);
+  addEventListener("resize",measure);
+
+  // cahaya di permukaan kartu mengikuti pointer
+  document.addEventListener("pointermove",e=>{
+    const c = e.target.closest?.(".lit"); if(!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx",e.clientX-r.left+"px"); c.style.setProperty("--my",e.clientY-r.top+"px");
+  },{passive:true});
+
+  if(!FX){
+    let busy = 0;
+    const redraw = ()=>{ if(!busy) busy = requestAnimationFrame(()=>{ busy = 0; stillFrame(); }); };
+    redraw(); addEventListener("scroll",redraw,{passive:true}); addEventListener("resize",redraw);
+    return;
+  }
+
+  document.querySelectorAll("[data-split]").forEach(splitText);
+  document.querySelectorAll("[data-mask]").forEach(el=>{ el.style.setProperty("--mask",maskStrip(...el.dataset.mask.split(",").map(Number))); });
+  document.querySelectorAll("[data-depth]").forEach(el=>drift.push({el,k:+el.dataset.depth}));
+  document.querySelectorAll("[data-mag]").forEach(el=>mags.push({el}));
+  document.querySelectorAll(".kit-card").forEach(el=>{
+    const c = {el}; tilts.push(c);
+    if(!FINE) return;
+    el.addEventListener("pointermove",e=>{ const r = el.parentElement.getBoundingClientRect(); c.ty = ((e.clientX-r.left)/r.width-.5)*18; c.tx = ((e.clientY-r.top)/r.height-.5)*-14; });
+    el.addEventListener("pointerleave",()=>c.tx = c.ty = 0);
+  });
+
+  const seen = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ waiting.add(e.target); seen.unobserve(e.target); } }),{rootMargin:"0px 0px -14% 0px"});
+  const reveal = ()=>document.querySelectorAll("[data-split],[data-r],.masked").forEach(el=>seen.observe(el));
+
+  // pointer: obor, seret emblem, pecahkan blok
+  const UI = "a,button,input,select,label,.slab";
+  const track = e=>{
+    ptr.x = e.clientX/view.w*2-1; ptr.y = 1-e.clientY/view.h*2; ptr.on = true;
+    ptr.ui = !!e.target.closest?.(UI); mouse = {x:e.clientX,y:e.clientY};
+    if(e.pointerType === "mouse"){ aimEl = e.target.closest?.("a,button,.slot"); $("aim").style.opacity = 1; }
+  };
+  addEventListener("pointermove",e=>{
+    track(e);
+    const d = ptr.down; if(!d) return;
+    const dx = e.clientX-d.px, dy = e.clientY-d.py; d.px = e.clientX; d.py = e.clientY; d.far += Math.abs(dx)+Math.abs(dy);
+    if(d.spin && world){ const r = world.rot; r.y += dx*.009; r.vy = clamp(dx*.5,-14,14); if(e.pointerType === "mouse") r.x = clamp(r.x+dy*.006,-.9,.9); }
+  },{passive:true});
+  addEventListener("pointerdown",e=>{
+    track(e);
+    if(ptr.ui || e.button) return;
+    const near = Math.hypot((ptr.x-lampAt[0])*view.w/view.h,ptr.y-lampAt[1]) < .62 && cam.scl > .2 && SCENES[sceneName](.2,.2).drag;
+    ptr.down = {px:e.clientX,py:e.clientY,far:0,spin:near};
+  });
+  const release = e=>{
+    const d = ptr.down; ptr.down = null;
+    if(world && d && d.far < 8 && e.type === "pointerup"){
+      if(d.spin) world.burst(15);
+      else{ const hit = world.ray(ptr.x,ptr.y); if(hit) world.dig(hit); }
+    }
+    if(e.pointerType !== "mouse") ptr.on = false;
+  };
+  addEventListener("pointerup",release); addEventListener("pointercancel",release);
+  document.documentElement.addEventListener("pointerleave",()=>{ ptr.on = false; $("aim").style.opacity = 0; });
+
+  addEventListener("keydown",e=>{
+    if(sceneName !== "rank" || e.ctrlKey || e.metaKey || e.altKey || e.target.matches("input,select,textarea")) return;
+    const i = "1234567890".indexOf(e.key);
+    if(i >= 0) pickRank(i);
+    else if(e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); pickRank(clamp(rankIndex+(e.key === "ArrowRight" ? 1 : -1),0,rankData.length-1)); }
+  });
+
+  // pembuka: logo PNET larut blok demi blok menjadi dunia 3D dengan warna yang sama
+  const boot = $("boot");
+  boot.style.setProperty("--mask",maskStrip(16,wide() ? 9 : 26));
+  requestAnimationFrame(frame);
+  const wait = ms=>new Promise(r=>setTimeout(r,ms));
+  Promise.race([Promise.all([document.fonts.ready,wait(1000)]),wait(2400)]).then(()=>{
+    boot.classList.add("out"); focusAt = performance.now()+120;
+    if(location.hash && document.querySelector(location.hash)) document.querySelector(location.hash).scrollIntoView();
+    reveal();
+    setTimeout(()=>boot.remove(),800);
+  });
+}
+init();
+</script>
+
+</body>
+</html>
